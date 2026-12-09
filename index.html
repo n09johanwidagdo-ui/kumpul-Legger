@@ -10,15 +10,15 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
 header{background:var(--pr);color:#fff;padding:14px 20px}
-header h1{margin:0;font-size:18px}header p{margin:2px 0 0;font-size:12px;opacity:.85}
-nav{display:flex;gap:6px;padding:10px 20px 0;max-width:1000px;margin:auto}
+@media (prefers-color-scheme:dark){header{background:#1e3a8a}}
+header h1{margin:0;font-size:18px}header p{margin:2px 0 0;font-size:12px;opacity:.9}
+nav{display:flex;gap:6px;padding:10px 20px 0;max-width:1000px;margin:auto;flex-wrap:wrap}
 nav button{border:0;background:transparent;color:var(--mu);font-size:15px;font-weight:600;padding:10px 18px;border-radius:8px 8px 0 0;cursor:pointer}
 nav button.on{background:var(--card);color:var(--pr)}
 main{max-width:1000px;margin:auto;padding:0 20px 40px}
 .card{background:var(--card);border-radius:0 12px 12px 12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:16px}
 .card h2{margin:0 0 12px;font-size:16px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-.stat{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .stat b{display:block;font-size:26px}.stat span{font-size:12px;color:var(--mu)}
 label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
 input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;font-size:14px;background:var(--card);color:var(--tx)}
@@ -30,38 +30,42 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-ali
 .scroll{overflow-x:auto}
 .chip{display:inline-block;padding:3px 9px;border-radius:12px;font-size:12px;margin:2px;font-weight:600}
 .chip.ok{background:var(--okbg);color:var(--ok)}.chip.no{background:var(--nobg);color:var(--no)}
+.jrow{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
+.jur{width:70px;flex:none;font-size:12px;font-weight:700;display:flex;align-items:center}
+.cells{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
 .cell{padding:8px;border-radius:8px;font-size:12px;min-height:44px}
 .cell.ok{background:var(--okbg)}.cell.no{background:var(--nobg);color:var(--no)}
-.cell small{display:block;color:var(--mu)}
-.grid3{display:grid;grid-template-columns:90px repeat(3,1fr);gap:6px;align-items:stretch}
-.jur{font-size:12px;font-weight:700;display:flex;align-items:center}
+.cell small{display:block;color:var(--mu);word-break:break-word}
 .kelas-box{border:1px solid var(--bd);border-radius:8px;padding:10px;margin-top:6px}
 .kelas-box .jr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:4px 0}
-.kelas-box .jr strong{width:110px;font-size:12px}
+.kelas-box .jr strong{width:70px;font-size:12px}
 .kelas-box label{display:inline-flex;gap:5px;align-items:center;margin:0;font-weight:500}
 .kelas-box input{width:auto}
 .btn{background:var(--pr);color:#fff;border:0;padding:12px 22px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;margin-top:18px}
+@media (prefers-color-scheme:dark){.btn{background:#2563eb}}
 .btn.sec{background:transparent;color:var(--pr);border:1px solid var(--pr);padding:8px 14px;font-size:13px;margin:0}
+.btn.del{background:var(--no);padding:5px 10px;font-size:12px;margin:0}
 .btn:disabled{opacity:.6;cursor:wait}
 .msg{padding:12px;border-radius:8px;margin-top:14px;font-size:14px}.msg.ok{background:var(--okbg)}.msg.no{background:var(--nobg)}
 .hint{font-size:12px;color:var(--mu);margin-top:4px}
 .hidden{display:none}
+.badge{background:#f59e0b;color:#fff;border-radius:10px;padding:1px 8px;font-size:11px;margin-left:6px}
 textarea{width:100%;min-height:90px;border:1px solid var(--bd);border-radius:8px;padding:10px;background:var(--card);color:var(--tx);font:13px system-ui}
+.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 </style>
 </head>
 <body>
-<header><h1>Pengumpulan Legger Nilai</h1><p>Kirim legger nilai dan pantau rekapitulasi pengumpulan</p></header>
+<header><h1 id="hJudul">Pengumpulan Legger Nilai</h1><p id="hSub">Memuat…</p></header>
 <nav>
   <button id="t-beranda" class="on" onclick="tab('beranda')">Beranda</button>
   <button id="t-upload" onclick="tab('upload')">Upload</button>
+  <button id="t-admin" onclick="tab('admin')">Admin</button>
 </nav>
 <main>
 
 <!-- ============ BERANDA ============ -->
 <section id="beranda">
-  <div class="card">
-    <div class="stats" id="stats" style="margin:0"></div>
-  </div>
+  <div class="card"><div class="stats" id="stats"></div></div>
   <div class="card">
     <h2>Rekapitulasi per Mata Pelajaran</h2>
     <div class="row">
@@ -77,9 +81,11 @@ textarea{width:100%;min-height:90px;border:1px solid var(--bd);border-radius:8px
   <div class="card">
     <h2>Pengingat: Belum Mengumpulkan</h2>
     <div id="pengingat"></div>
-    <label>Teks pengingat (siap disalin ke grup WhatsApp)</label>
-    <textarea id="teksIng" readonly></textarea>
-    <button class="btn sec" style="margin-top:8px" onclick="salin()">Salin Teks</button>
+    <div id="boxTeks" class="hidden">
+      <label>Teks pengingat (khusus admin, siap disalin ke grup WhatsApp)</label>
+      <textarea id="teksIng" readonly></textarea>
+      <button class="btn sec" style="margin-top:8px" onclick="salin()">Salin Teks</button>
+    </div>
   </div>
 </section>
 
@@ -110,109 +116,165 @@ textarea{width:100%;min-height:90px;border:1px solid var(--bd);border-radius:8px
     <div id="hasil"></div>
   </div>
 </section>
+
+<!-- ============ ADMIN ============ -->
+<section id="admin" class="hidden">
+  <div class="card" id="aLogin">
+    <h2>Login Admin</h2>
+    <p class="hint">Menu ini khusus admin. Pengunjung/guru cukup memakai menu Beranda dan Upload.</p>
+    <label>Password</label>
+    <input id="aPw" type="password" placeholder="Password admin" onkeydown="if(event.key==='Enter')login()">
+    <button class="btn" id="btnLogin" onclick="login()">Masuk</button>
+    <div id="aMsg"></div>
+  </div>
+
+  <div id="aPanel" class="hidden">
+    <div class="card">
+      <div class="flex" style="justify-content:space-between">
+        <h2 style="margin:0">Panel Admin</h2>
+        <button class="btn sec" onclick="logout()">Keluar</button>
+      </div>
+      <div id="aWarn"></div>
+      <p class="hint">Atur <b>kelas, mata pelajaran, jurusan, dan pengaturan</b> langsung di Spreadsheet (sheet <i>Kelas</i>, <i>Mapel</i>, <i>Jurusan</i>, <i>Pengaturan</i>). Kolom <i>Aktif</i> diisi YA/TIDAK. Setelah diubah, klik Muat Ulang.</p>
+      <div class="flex">
+        <a id="lnkSheet" target="_blank" rel="noopener"><button class="btn sec">Buka Spreadsheet</button></a>
+        <a id="lnkFolder" target="_blank" rel="noopener"><button class="btn sec">Buka Folder Drive</button></a>
+        <button class="btn sec" onclick="muatUlang()">Muat Ulang Data &amp; Master</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Data Pengumpulan</h2>
+      <input id="aCari" placeholder="Cari guru / mapel / kelas…" oninput="renderAdminTabel()">
+      <div class="scroll" style="margin-top:10px"><table id="aTabel"></table></div>
+    </div>
+    <div class="card">
+      <h2>Ganti Password Admin</h2>
+      <div class="flex"><input id="pwBaru" type="password" placeholder="Password baru (min. 6 karakter)" style="max-width:320px">
+      <button class="btn sec" onclick="gantiPw()">Simpan</button></div>
+      <div id="pwMsg"></div>
+    </div>
+  </div>
+</section>
 </main>
 
 <script>
 // >>> GANTI dengan URL Web App Apps Script Anda (berakhiran /exec) <<<
-const API_URL = 'https://script.google.com/macros/s/AKfycbxdZgQS7iETBHZMQZbqPT1KyKpDOdQBLN8Giv7nht8EUOdlPicDf0170e2C1gukkivx/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxlc1ioYFR4kuHXe_oclPYIogH9PjUGKHULja3q5oHPmS5WObobs1UJkRqg1qMU5I-h/exec';
 
 async function apiGet(action) {
   const r = await fetch(API_URL + '?action=' + action);
-  const d = await r.json();
-  if (d && d.error) throw new Error(d.error);
-  return d;
+  const d = await r.json(); if (d && d.error) throw new Error(d.error); return d;
 }
 async function apiPost(action, data) {
-  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, data }) });
-  const d = await r.json();
-  if (d && d.error) throw new Error(d.error);
-  return d;
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action, data, token: TOKEN }) });
+  const d = await r.json(); if (d && d.error) throw new Error(d.error); return d;
 }
 
-let M = null, SUBS = [];
+let M = null, SUBS = [], ADM = [], TOKEN = '';
+try { TOKEN = sessionStorage.getItem('tok') || ''; } catch (e) {}
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isAdmin = () => !!TOKEN;
 
 function tab(t) {
-  ['beranda','upload'].forEach(x => { $(x).classList.toggle('hidden', x !== t); $('t-'+x).classList.toggle('on', x === t); });
+  ['beranda','upload','admin'].forEach(x => { $(x).classList.toggle('hidden', x !== t); $('t-'+x).classList.toggle('on', x === t); });
   if (t === 'beranda') muatRekap();
+  if (t === 'admin') tampilAdmin();
 }
 
-apiGet('init').then(d => { M = d; initUI(); muatRekap(); })
-  .catch(e => { $('detail').textContent = 'Gagal memuat: ' + e.message + '. Periksa API_URL.'; });
+function muatMaster() {
+  return apiGet('init').then(d => { M = d; initUI(); })
+    .catch(e => { $('detail').textContent = 'Gagal memuat: ' + e.message + '. Periksa API_URL.'; throw e; });
+}
+muatMaster().then(muatRekap).catch(() => {});
 
 function initUI() {
-  $('fAng').innerHTML = M.angkatan.map(a => `<option>${a}</option>`).join('');
+  $('hJudul').textContent = M.app.nama;
+  $('hSub').textContent = [M.app.sekolah, M.app.tahun].filter(Boolean).join(' · ') || 'Kirim legger nilai dan pantau rekapitulasi';
+  document.title = M.app.nama;
+  const a0 = $('fAng').value;
+  $('fAng').innerHTML = M.angkatan.map(a => `<option>${esc(a)}</option>`).join('');
+  if (M.angkatan.includes(a0)) $('fAng').value = a0;
   onAng(true);
-  // dropdown mapel pada Upload (dikelompokkan per angkatan)
   $('uMapel').innerHTML = '<option value="">— Pilih mata pelajaran —</option>' + M.angkatan.map(a =>
-    `<optgroup label="Kelas ${a}">` + M.mapel[a].map(m => `<option value="${a}|${esc(m)}">${a} ${esc(m)}</option>`).join('') + '</optgroup>').join('');
-}
-
-function muatRekap() {
-  apiGet('rekap').then(r => { SUBS = r; renderAll(); })
-    .catch(e => { $('detail').textContent = 'Gagal memuat rekap: ' + e.message; });
+    `<optgroup label="Kelas ${esc(a)}">` + M.mapel[a].map(m => `<option value="${esc(a)}|${esc(m)}">${esc(a)} ${esc(m)}</option>`).join('') + '</optgroup>').join('');
+  $('kelasBox').innerHTML = '<span class="hint">Belum ada pilihan.</span>';
+  $('fHint').textContent = `Format: xlsx, xls, ods, csv, pdf. Maksimal ${M.maksMB} MB.`;
 }
 
 /* ---------- BERANDA ---------- */
-function onAng(skip) {
-  const a = $('fAng').value;
-  $('fMap').innerHTML = M.mapel[a].map(m => `<option>${esc(m)}</option>`).join('');
-  if (!skip) renderAll();
-}
 const kelasAng = a => M.kelas.filter(k => k.angkatan === a);
 const sudah = (a, m) => SUBS.filter(s => s.angkatan === a && s.mapel === m);
+const jurLabel = k => (M.jurusan.find(j => j.kode === k) || { singkat: k }).singkat;
+const jurList = a => { const ks = kelasAng(a), seen = []; ks.forEach(k => { if (!seen.includes(k.jurusan)) seen.push(k.jurusan); });
+  const urut = M.jurusan.map(j => j.kode).filter(k => seen.includes(k)); return urut.concat(seen.filter(k => !urut.includes(k))); };
+
+function muatRekap() {
+  if (!M) return;
+  const req = isAdmin()
+    ? apiPost('admin_data').then(d => { ADM = d.rows; return d.rows; }).catch(e => { logoutLokal(); return apiGet('rekap'); })
+    : apiGet('rekap');
+  req.then(r => { SUBS = r; renderAll(); }).catch(e => { $('detail').textContent = 'Gagal memuat rekap: ' + e.message; });
+}
+
+function onAng(skip) {
+  const a = $('fAng').value, m0 = $('fMap').value;
+  $('fMap').innerHTML = (M.mapel[a] || []).map(m => `<option>${esc(m)}</option>`).join('');
+  if ((M.mapel[a] || []).includes(m0)) $('fMap').value = m0;
+  if (!skip) renderAll();
+}
 
 function renderAll() {
   if (!M) return;
-  // statistik keseluruhan
   let target = 0, ok = 0;
-  M.angkatan.forEach(a => { const t = M.mapel[a].length * kelasAng(a).length; target += t;
+  M.angkatan.forEach(a => { target += M.mapel[a].length * kelasAng(a).length;
     M.mapel[a].forEach(m => ok += new Set(sudah(a, m).map(s => s.kelas)).size); });
   const pct = target ? Math.round(ok / target * 100) : 0;
   $('stats').innerHTML = [['Target legger', target], ['Sudah terkumpul', ok], ['Belum terkumpul', target - ok], ['Progres', pct + '%']]
     .map(x => `<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
-  renderMapelTable(); renderDetail();
+  renderDetail();
 }
 
 function renderMapelTable() {
   const a = $('fAng').value, tot = kelasAng(a).length;
   $('tblMapel').innerHTML = '<tr><th>Mata Pelajaran</th><th>Terkumpul</th><th style="width:30%">Progres</th></tr>' +
-    M.mapel[a].map(m => {
-      const n = new Set(sudah(a, m).map(s => s.kelas)).size, p = Math.round(n / tot * 100);
-      return `<tr style="cursor:pointer" onclick="pilihMapel('${esc(m).replace(/'/g,"\\'")}')"><td>${esc(m)}</td><td>${n} / ${tot}</td>
+    (M.mapel[a] || []).map((m, i) => {
+      const n = new Set(sudah(a, m).map(s => s.kelas)).size, p = tot ? Math.round(n / tot * 100) : 0;
+      return `<tr style="cursor:pointer" onclick="pilihMapel(${i})"><td>${esc(m)}</td><td>${n} / ${tot}</td>
         <td><div class="bar"><i style="width:${p}%"></i></div></td></tr>`;
     }).join('');
 }
-function pilihMapel(m) { $('fMap').value = m; renderDetail(); $('dTitle').scrollIntoView({behavior:'smooth'}); }
+function pilihMapel(i) { $('fMap').selectedIndex = i; renderDetail(); $('dTitle').scrollIntoView({behavior:'smooth'}); }
 
 function renderDetail() {
-  if (!M) return;
-  const a = $('fAng').value, m = $('fMap').value, subs = sudah(a, m);
-  const by = {}; subs.forEach(s => by[s.kelas] = s);
+  const a = $('fAng').value, m = $('fMap').value;
+  renderMapelTable();
+  if (!a || !m) { $('detail').textContent = 'Belum ada data kelas/mapel aktif. Atur di sheet Kelas dan Mapel.'; return; }
+  const by = {}; sudah(a, m).forEach(s => by[s.kelas] = s);
   $('dTitle').textContent = `Detail Kelas — ${a} ${m}`;
-  let h = '<div class="scroll"><div class="grid3" style="min-width:520px">';
   const belum = [];
-  M.jurusan.forEach(j => {
-    h += `<div class="jur">${j.singkat}<br>(${j.kode})</div>`;
-    [1,2,3].forEach(r => {
-      const k = `${a} ${j.kode}${r}`, s = by[k];
-      if (s) h += `<div class="cell ok"><b>${k}</b> ✔<small>${esc(s.guru)}</small><small>${esc(s.tgl)} · <a href="${esc(s.link)}" target="_blank" rel="noopener">berkas</a></small></div>`;
-      else { belum.push(k); h += `<div class="cell no"><b>${k}</b><small>Belum mengumpulkan</small></div>`; }
-    });
-  });
-  $('detail').innerHTML = h + '</div></div>';
+  $('detail').innerHTML = jurList(a).map(j => {
+    const cells = kelasAng(a).filter(k => k.jurusan === j).map(k => {
+      const s = by[k.nama];
+      if (s) return `<div class="cell ok"><b>${esc(k.nama)}</b> ✔<small>${esc(s.guru)}</small><small>${esc(s.tgl)}` +
+        (isAdmin() && s.link ? ` · <a href="${esc(s.link)}" target="_blank" rel="noopener">berkas</a>` : '') +
+        (isAdmin() && s.wa ? `<br>WA: ${esc(s.wa)}` : '') + `</small></div>`;
+      belum.push(k.nama);
+      return `<div class="cell no"><b>${esc(k.nama)}</b><small>Belum mengumpulkan</small></div>`;
+    }).join('');
+    return `<div class="jrow"><div class="jur">${esc(jurLabel(j))}</div><div class="cells">${cells}</div></div>`;
+  }).join('');
 
-  // Pengingat
+  $('boxTeks').classList.toggle('hidden', !isAdmin());
   if (!belum.length) {
     $('pengingat').innerHTML = '<span class="chip ok">Semua kelas sudah mengumpulkan 🎉</span>';
     $('teksIng').value = `Legger nilai ${a} ${m} sudah lengkap. Terima kasih.`;
   } else {
     $('pengingat').innerHTML = `<p style="margin:0 0 6px"><b>${esc(a)} ${esc(m)}</b> — ${belum.length} kelas belum:</p>` +
-      belum.map(k => `<span class="chip no">${k}</span>`).join('');
+      belum.map(k => `<span class="chip no">${esc(k)}</span>`).join('');
     $('teksIng').value = `Yth. Bapak/Ibu Guru,\nMohon segera mengumpulkan legger nilai mata pelajaran ${a} ${m} untuk kelas: ${belum.join(', ')}.\nUpload melalui aplikasi pengumpulan legger. Terima kasih.`;
   }
-  renderMapelTable();
 }
 function salin() { $('teksIng').select(); document.execCommand('copy'); }
 
@@ -222,15 +284,17 @@ function onUMapel() {
   if (!v) { $('kelasBox').innerHTML = '<span class="hint">Belum ada pilihan.</span>'; $('kHint').textContent = '(pilih mata pelajaran terlebih dahulu)'; return; }
   const a = v.split('|')[0];
   $('kHint').textContent = `(kelas ${a} — centang yang Anda ampu)`;
-  $('kelasBox').innerHTML = M.jurusan.map(j => `<div class="jr"><strong>${j.singkat}</strong>` +
-    [1,2,3].map(r => { const k = `${a} ${j.kode}${r}`; return `<label><input type="checkbox" class="ck" value="${k}"> ${k}</label>`; }).join('') +
-    `<button type="button" class="btn sec" style="padding:3px 8px;font-size:11px" onclick="semuaJur('${a} ${j.kode}')">semua</button></div>`).join('');
+  $('kelasBox').innerHTML = jurList(a).map(j => {
+    const ks = kelasAng(a).filter(k => k.jurusan === j);
+    return `<div class="jr"><strong>${esc(jurLabel(j))}</strong>` +
+      ks.map(k => `<label><input type="checkbox" class="ck" data-j="${esc(j)}" value="${esc(k.nama)}"> ${esc(k.nama)}</label>`).join('') +
+      `<button type="button" class="btn sec" style="padding:3px 8px;font-size:11px" onclick="semuaJur(this)">semua</button></div>`;
+  }).join('');
 }
-function semuaJur(prefix) {
-  const cs = [...document.querySelectorAll('.ck')].filter(c => c.value.startsWith(prefix));
-  const all = cs.every(c => c.checked); cs.forEach(c => c.checked = !all);
+function semuaJur(btn) {
+  const cs = btn.parentNode.querySelectorAll('.ck'), all = [...cs].every(c => c.checked);
+  cs.forEach(c => c.checked = !all);
 }
-
 function tampil(tipe, teks) { $('hasil').innerHTML = `<div class="msg ${tipe}">${teks}</div>`; }
 
 function kirim() {
@@ -245,22 +309,67 @@ function kirim() {
   if (!file) return tampil('no', 'Pilih berkas legger.');
   if (!/\.(xlsx|xls|ods|csv|pdf)$/i.test(file.name)) return tampil('no', 'Format berkas harus xlsx, xls, ods, csv, atau pdf.');
   if (file.size > M.maksMB * 1048576) return tampil('no', `Ukuran berkas maksimal ${M.maksMB} MB.`);
-
   const i = v.indexOf('|');
   f.angkatan = v.slice(0, i); f.mapel = v.slice(i + 1); f.kelas = kelas;
   $('btnKirim').disabled = true; tampil('ok', 'Mengunggah berkas… mohon tunggu.');
-
   const rd = new FileReader();
   rd.onload = () => {
     f.base64 = String(rd.result).split(',')[1]; f.fileName = file.name; f.mimeType = file.type;
     apiPost('kirim', f).then(r => {
       $('btnKirim').disabled = false;
-      tampil('ok', `Berhasil dikirim ✔ (${r.baru} kelas baru, ${r.diperbarui} diperbarui). <a href="${esc(r.link)}" target="_blank" rel="noopener">Lihat berkas</a>`);
+      tampil('ok', `Berhasil dikirim ✔ (${r.baru} kelas baru, ${r.diperbarui} diperbarui).`);
       $('berkas').value = ''; document.querySelectorAll('.ck').forEach(c => c.checked = false);
     }).catch(e => { $('btnKirim').disabled = false; tampil('no', 'Gagal: ' + esc(e.message)); });
   };
   rd.onerror = () => { $('btnKirim').disabled = false; tampil('no', 'Berkas tidak dapat dibaca.'); };
   rd.readAsDataURL(file);
+}
+
+/* ---------- ADMIN ---------- */
+function logoutLokal() { TOKEN = ''; try { sessionStorage.removeItem('tok'); } catch (e) {} ADM = []; }
+function tampilAdmin() {
+  $('aLogin').classList.toggle('hidden', isAdmin());
+  $('aPanel').classList.toggle('hidden', !isAdmin());
+  if (isAdmin()) loadAdmin();
+}
+function login() {
+  $('btnLogin').disabled = true; $('aMsg').innerHTML = '';
+  apiPost('login', { password: $('aPw').value }).then(r => {
+    TOKEN = r.token; try { sessionStorage.setItem('tok', TOKEN); } catch (e) {}
+    $('aPw').value = ''; $('btnLogin').disabled = false;
+    $('aWarn').innerHTML = r.passwordDefault ? '<div class="msg no">Anda masih memakai password bawaan. Segera ganti di bagian bawah halaman ini.</div>' : '';
+    tampilAdmin();
+  }).catch(e => { $('btnLogin').disabled = false; $('aMsg').innerHTML = `<div class="msg no">${esc(e.message)}</div>`; });
+}
+function logout() { apiPost('logout').catch(() => {}); logoutLokal(); tampilAdmin(); }
+function loadAdmin() {
+  apiPost('admin_data').then(d => {
+    ADM = d.rows; SUBS = d.rows;
+    $('lnkSheet').href = d.links.sheet; $('lnkFolder').href = d.links.folder;
+    renderAdminTabel();
+  }).catch(e => { logoutLokal(); tampilAdmin(); $('aMsg').innerHTML = `<div class="msg no">${esc(e.message)}</div>`; });
+}
+function renderAdminTabel() {
+  const q = $('aCari').value.toLowerCase();
+  const rows = ADM.map((r, i) => [r, i]).filter(([r]) => !q || [r.guru, r.mapel, r.kelas, r.angkatan].join(' ').toLowerCase().includes(q));
+  $('aTabel').innerHTML = '<tr><th>Tanggal</th><th>Guru</th><th>Mapel</th><th>Kelas</th><th>WA / Email</th><th>Berkas</th><th></th></tr>' +
+    (rows.map(([r, i]) => `<tr><td>${esc(r.tgl)}</td><td>${esc(r.guru)}<div class="hint">${esc(r.nip)}</div></td>
+      <td>${esc(r.angkatan)} ${esc(r.mapel)}</td><td>${esc(r.kelas)}</td><td>${esc(r.wa)}<div class="hint">${esc(r.email)}</div></td>
+      <td><a href="${esc(r.link)}" target="_blank" rel="noopener">buka</a></td>
+      <td><button class="btn del" onclick="hapus(${i})">Hapus</button></td></tr>`).join('') ||
+      '<tr><td colspan="7" class="hint">Belum ada data.</td></tr>');
+}
+function hapus(i) {
+  const r = ADM[i];
+  if (!confirm(`Hapus data ${r.angkatan} ${r.mapel} — ${r.kelas} (${r.guru})?`)) return;
+  apiPost('hapus', { angkatan: r.angkatan, mapel: r.mapel, kelas: r.kelas }).then(loadAdmin)
+    .catch(e => alert(e.message));
+}
+function muatUlang() { muatMaster().then(() => { loadAdmin(); }).catch(e => alert(e.message)); }
+function gantiPw() {
+  apiPost('ganti_password', { password: $('pwBaru').value }).then(() => {
+    $('pwBaru').value = ''; $('pwMsg').innerHTML = '<div class="msg ok">Password berhasil diganti.</div>'; $('aWarn').innerHTML = '';
+  }).catch(e => { $('pwMsg').innerHTML = `<div class="msg no">${esc(e.message)}</div>`; });
 }
 </script>
 </body>
