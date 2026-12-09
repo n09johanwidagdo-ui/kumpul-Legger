@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengumpulan Legger Nilai</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1f2937;--mu:#6b7280;--pr:#1a56db;--ok:#16a34a;--okbg:#dcfce7;--no:#dc2626;--nobg:#fee2e2;--bd:#e5e7eb}
+@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--tx:#e5e7eb;--mu:#94a3b8;--pr:#60a5fa;--ok:#4ade80;--okbg:#14532d;--no:#f87171;--nobg:#7f1d1d;--bd:#334155}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:var(--pr);color:#fff;padding:14px 20px}
+header h1{margin:0;font-size:18px}header p{margin:2px 0 0;font-size:12px;opacity:.85}
+nav{display:flex;gap:6px;padding:10px 20px 0;max-width:1000px;margin:auto}
+nav button{border:0;background:transparent;color:var(--mu);font-size:15px;font-weight:600;padding:10px 18px;border-radius:8px 8px 0 0;cursor:pointer}
+nav button.on{background:var(--card);color:var(--pr)}
+main{max-width:1000px;margin:auto;padding:0 20px 40px}
+.card{background:var(--card);border-radius:0 12px 12px 12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.stat b{display:block;font-size:26px}.stat span{font-size:12px;color:var(--mu)}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;font-size:14px;background:var(--card);color:var(--tx)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.bar{background:var(--bd);height:8px;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.scroll{overflow-x:auto}
+.chip{display:inline-block;padding:3px 9px;border-radius:12px;font-size:12px;margin:2px;font-weight:600}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.no{background:var(--nobg);color:var(--no)}
+.cell{padding:8px;border-radius:8px;font-size:12px;min-height:44px}
+.cell.ok{background:var(--okbg)}.cell.no{background:var(--nobg);color:var(--no)}
+.cell small{display:block;color:var(--mu)}
+.grid3{display:grid;grid-template-columns:90px repeat(3,1fr);gap:6px;align-items:stretch}
+.jur{font-size:12px;font-weight:700;display:flex;align-items:center}
+.kelas-box{border:1px solid var(--bd);border-radius:8px;padding:10px;margin-top:6px}
+.kelas-box .jr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:4px 0}
+.kelas-box .jr strong{width:110px;font-size:12px}
+.kelas-box label{display:inline-flex;gap:5px;align-items:center;margin:0;font-weight:500}
+.kelas-box input{width:auto}
+.btn{background:var(--pr);color:#fff;border:0;padding:12px 22px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;margin-top:18px}
+.btn.sec{background:transparent;color:var(--pr);border:1px solid var(--pr);padding:8px 14px;font-size:13px;margin:0}
+.btn:disabled{opacity:.6;cursor:wait}
+.msg{padding:12px;border-radius:8px;margin-top:14px;font-size:14px}.msg.ok{background:var(--okbg)}.msg.no{background:var(--nobg)}
+.hint{font-size:12px;color:var(--mu);margin-top:4px}
+.hidden{display:none}
+textarea{width:100%;min-height:90px;border:1px solid var(--bd);border-radius:8px;padding:10px;background:var(--card);color:var(--tx);font:13px system-ui}
+</style>
+</head>
+<body>
+<header><h1>Pengumpulan Legger Nilai</h1><p>Kirim legger nilai dan pantau rekapitulasi pengumpulan</p></header>
+<nav>
+  <button id="t-beranda" class="on" onclick="tab('beranda')">Beranda</button>
+  <button id="t-upload" onclick="tab('upload')">Upload</button>
+</nav>
+<main>
+
+<!-- ============ BERANDA ============ -->
+<section id="beranda">
+  <div class="card">
+    <div class="stats" id="stats" style="margin:0"></div>
+  </div>
+  <div class="card">
+    <h2>Rekapitulasi per Mata Pelajaran</h2>
+    <div class="row">
+      <div><label>Angkatan</label><select id="fAng" onchange="onAng()"></select></div>
+      <div><label>Mata Pelajaran</label><select id="fMap" onchange="renderDetail()"></select></div>
+    </div>
+    <div class="scroll" style="margin-top:14px"><table id="tblMapel"></table></div>
+  </div>
+  <div class="card">
+    <h2 id="dTitle">Detail Kelas</h2>
+    <div id="detail">Memuat data…</div>
+  </div>
+  <div class="card">
+    <h2>Pengingat: Belum Mengumpulkan</h2>
+    <div id="pengingat"></div>
+    <label>Teks pengingat (siap disalin ke grup WhatsApp)</label>
+    <textarea id="teksIng" readonly></textarea>
+    <button class="btn sec" style="margin-top:8px" onclick="salin()">Salin Teks</button>
+  </div>
+</section>
+
+<!-- ============ UPLOAD ============ -->
+<section id="upload" class="hidden">
+  <div class="card">
+    <h2>1. Biodata Guru</h2>
+    <label>Nama Guru (beserta gelar) *</label>
+    <input id="nama" placeholder="Ketik nama lengkap Anda" autocomplete="name">
+    <div class="row">
+      <div><label>NIP / NUPTK</label><input id="nip" placeholder="Opsional"></div>
+      <div><label>No. WhatsApp *</label><input id="wa" type="tel" placeholder="08xxxxxxxxxx"></div>
+    </div>
+    <label>Email *</label><input id="email" type="email" placeholder="nama@email.com">
+
+    <h2 style="margin-top:24px">2. Mata Pelajaran &amp; Kelas yang Diampu</h2>
+    <label>Mata Pelajaran *</label>
+    <select id="uMapel" onchange="onUMapel()"><option value="">— Pilih mata pelajaran —</option></select>
+    <label>Kelas yang diampu * <span class="hint" id="kHint">(pilih mata pelajaran terlebih dahulu)</span></label>
+    <div class="kelas-box" id="kelasBox"><span class="hint">Belum ada pilihan.</span></div>
+
+    <h2 style="margin-top:24px">3. Berkas Legger</h2>
+    <input id="berkas" type="file" accept=".xlsx,.xls,.ods,.csv,.pdf">
+    <div class="hint" id="fHint">Format: xlsx, xls, ods, csv, pdf.</div>
+    <div class="hint">Satu berkas dapat dipakai untuk beberapa kelas. Jika kelas &amp; mapel yang sama sudah pernah dikirim, data lama akan diperbarui.</div>
+
+    <button class="btn" id="btnKirim" onclick="kirim()">Kirim Legger</button>
+    <div id="hasil"></div>
+  </div>
+</section>
+</main>
+
+<script>
+// >>> GANTI dengan URL Web App Apps Script Anda (berakhiran /exec) <<<
+const API_URL = 'https://script.google.com/macros/s/AKfycbxdZgQS7iETBHZMQZbqPT1KyKpDOdQBLN8Giv7nht8EUOdlPicDf0170e2C1gukkivx/exec';
+
+async function apiGet(action) {
+  const r = await fetch(API_URL + '?action=' + action);
+  const d = await r.json();
+  if (d && d.error) throw new Error(d.error);
+  return d;
+}
+async function apiPost(action, data) {
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, data }) });
+  const d = await r.json();
+  if (d && d.error) throw new Error(d.error);
+  return d;
+}
+
+let M = null, SUBS = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function tab(t) {
+  ['beranda','upload'].forEach(x => { $(x).classList.toggle('hidden', x !== t); $('t-'+x).classList.toggle('on', x === t); });
+  if (t === 'beranda') muatRekap();
+}
+
+apiGet('init').then(d => { M = d; initUI(); muatRekap(); })
+  .catch(e => { $('detail').textContent = 'Gagal memuat: ' + e.message + '. Periksa API_URL.'; });
+
+function initUI() {
+  $('fAng').innerHTML = M.angkatan.map(a => `<option>${a}</option>`).join('');
+  onAng(true);
+  // dropdown mapel pada Upload (dikelompokkan per angkatan)
+  $('uMapel').innerHTML = '<option value="">— Pilih mata pelajaran —</option>' + M.angkatan.map(a =>
+    `<optgroup label="Kelas ${a}">` + M.mapel[a].map(m => `<option value="${a}|${esc(m)}">${a} ${esc(m)}</option>`).join('') + '</optgroup>').join('');
+}
+
+function muatRekap() {
+  apiGet('rekap').then(r => { SUBS = r; renderAll(); })
+    .catch(e => { $('detail').textContent = 'Gagal memuat rekap: ' + e.message; });
+}
+
+/* ---------- BERANDA ---------- */
+function onAng(skip) {
+  const a = $('fAng').value;
+  $('fMap').innerHTML = M.mapel[a].map(m => `<option>${esc(m)}</option>`).join('');
+  if (!skip) renderAll();
+}
+const kelasAng = a => M.kelas.filter(k => k.angkatan === a);
+const sudah = (a, m) => SUBS.filter(s => s.angkatan === a && s.mapel === m);
+
+function renderAll() {
+  if (!M) return;
+  // statistik keseluruhan
+  let target = 0, ok = 0;
+  M.angkatan.forEach(a => { const t = M.mapel[a].length * kelasAng(a).length; target += t;
+    M.mapel[a].forEach(m => ok += new Set(sudah(a, m).map(s => s.kelas)).size); });
+  const pct = target ? Math.round(ok / target * 100) : 0;
+  $('stats').innerHTML = [['Target legger', target], ['Sudah terkumpul', ok], ['Belum terkumpul', target - ok], ['Progres', pct + '%']]
+    .map(x => `<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+  renderMapelTable(); renderDetail();
+}
+
+function renderMapelTable() {
+  const a = $('fAng').value, tot = kelasAng(a).length;
+  $('tblMapel').innerHTML = '<tr><th>Mata Pelajaran</th><th>Terkumpul</th><th style="width:30%">Progres</th></tr>' +
+    M.mapel[a].map(m => {
+      const n = new Set(sudah(a, m).map(s => s.kelas)).size, p = Math.round(n / tot * 100);
+      return `<tr style="cursor:pointer" onclick="pilihMapel('${esc(m).replace(/'/g,"\\'")}')"><td>${esc(m)}</td><td>${n} / ${tot}</td>
+        <td><div class="bar"><i style="width:${p}%"></i></div></td></tr>`;
+    }).join('');
+}
+function pilihMapel(m) { $('fMap').value = m; renderDetail(); $('dTitle').scrollIntoView({behavior:'smooth'}); }
+
+function renderDetail() {
+  if (!M) return;
+  const a = $('fAng').value, m = $('fMap').value, subs = sudah(a, m);
+  const by = {}; subs.forEach(s => by[s.kelas] = s);
+  $('dTitle').textContent = `Detail Kelas — ${a} ${m}`;
+  let h = '<div class="scroll"><div class="grid3" style="min-width:520px">';
+  const belum = [];
+  M.jurusan.forEach(j => {
+    h += `<div class="jur">${j.singkat}<br>(${j.kode})</div>`;
+    [1,2,3].forEach(r => {
+      const k = `${a} ${j.kode}${r}`, s = by[k];
+      if (s) h += `<div class="cell ok"><b>${k}</b> ✔<small>${esc(s.guru)}</small><small>${esc(s.tgl)} · <a href="${esc(s.link)}" target="_blank" rel="noopener">berkas</a></small></div>`;
+      else { belum.push(k); h += `<div class="cell no"><b>${k}</b><small>Belum mengumpulkan</small></div>`; }
+    });
+  });
+  $('detail').innerHTML = h + '</div></div>';
+
+  // Pengingat
+  if (!belum.length) {
+    $('pengingat').innerHTML = '<span class="chip ok">Semua kelas sudah mengumpulkan 🎉</span>';
+    $('teksIng').value = `Legger nilai ${a} ${m} sudah lengkap. Terima kasih.`;
+  } else {
+    $('pengingat').innerHTML = `<p style="margin:0 0 6px"><b>${esc(a)} ${esc(m)}</b> — ${belum.length} kelas belum:</p>` +
+      belum.map(k => `<span class="chip no">${k}</span>`).join('');
+    $('teksIng').value = `Yth. Bapak/Ibu Guru,\nMohon segera mengumpulkan legger nilai mata pelajaran ${a} ${m} untuk kelas: ${belum.join(', ')}.\nUpload melalui aplikasi pengumpulan legger. Terima kasih.`;
+  }
+  renderMapelTable();
+}
+function salin() { $('teksIng').select(); document.execCommand('copy'); }
+
+/* ---------- UPLOAD ---------- */
+function onUMapel() {
+  const v = $('uMapel').value;
+  if (!v) { $('kelasBox').innerHTML = '<span class="hint">Belum ada pilihan.</span>'; $('kHint').textContent = '(pilih mata pelajaran terlebih dahulu)'; return; }
+  const a = v.split('|')[0];
+  $('kHint').textContent = `(kelas ${a} — centang yang Anda ampu)`;
+  $('kelasBox').innerHTML = M.jurusan.map(j => `<div class="jr"><strong>${j.singkat}</strong>` +
+    [1,2,3].map(r => { const k = `${a} ${j.kode}${r}`; return `<label><input type="checkbox" class="ck" value="${k}"> ${k}</label>`; }).join('') +
+    `<button type="button" class="btn sec" style="padding:3px 8px;font-size:11px" onclick="semuaJur('${a} ${j.kode}')">semua</button></div>`).join('');
+}
+function semuaJur(prefix) {
+  const cs = [...document.querySelectorAll('.ck')].filter(c => c.value.startsWith(prefix));
+  const all = cs.every(c => c.checked); cs.forEach(c => c.checked = !all);
+}
+
+function tampil(tipe, teks) { $('hasil').innerHTML = `<div class="msg ${tipe}">${teks}</div>`; }
+
+function kirim() {
+  const v = $('uMapel').value, file = $('berkas').files[0];
+  const kelas = [...document.querySelectorAll('.ck:checked')].map(c => c.value);
+  const f = { nama: $('nama').value.trim(), nip: $('nip').value.trim(), wa: $('wa').value.trim(), email: $('email').value.trim() };
+  if (f.nama.length < 3) return tampil('no', 'Nama guru wajib diisi.');
+  if (!/^[0-9+\-\s]{8,16}$/.test(f.wa)) return tampil('no', 'No. WhatsApp tidak valid.');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) return tampil('no', 'Email tidak valid.');
+  if (!v) return tampil('no', 'Pilih mata pelajaran.');
+  if (!kelas.length) return tampil('no', 'Pilih minimal satu kelas.');
+  if (!file) return tampil('no', 'Pilih berkas legger.');
+  if (!/\.(xlsx|xls|ods|csv|pdf)$/i.test(file.name)) return tampil('no', 'Format berkas harus xlsx, xls, ods, csv, atau pdf.');
+  if (file.size > M.maksMB * 1048576) return tampil('no', `Ukuran berkas maksimal ${M.maksMB} MB.`);
+
+  const i = v.indexOf('|');
+  f.angkatan = v.slice(0, i); f.mapel = v.slice(i + 1); f.kelas = kelas;
+  $('btnKirim').disabled = true; tampil('ok', 'Mengunggah berkas… mohon tunggu.');
+
+  const rd = new FileReader();
+  rd.onload = () => {
+    f.base64 = String(rd.result).split(',')[1]; f.fileName = file.name; f.mimeType = file.type;
+    apiPost('kirim', f).then(r => {
+      $('btnKirim').disabled = false;
+      tampil('ok', `Berhasil dikirim ✔ (${r.baru} kelas baru, ${r.diperbarui} diperbarui). <a href="${esc(r.link)}" target="_blank" rel="noopener">Lihat berkas</a>`);
+      $('berkas').value = ''; document.querySelectorAll('.ck').forEach(c => c.checked = false);
+    }).catch(e => { $('btnKirim').disabled = false; tampil('no', 'Gagal: ' + esc(e.message)); });
+  };
+  rd.onerror = () => { $('btnKirim').disabled = false; tampil('no', 'Berkas tidak dapat dibaca.'); };
+  rd.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
