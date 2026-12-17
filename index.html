@@ -3,108 +3,267 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1f4b">
 <title>Pengumpulan Legger Nilai</title>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('tema');}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--tx:#1f2937;--mu:#6b7280;--pr:#1a56db;--ok:#16a34a;--okbg:#dcfce7;--no:#dc2626;--nobg:#fee2e2;--bd:#e5e7eb}
-@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--tx:#e5e7eb;--mu:#94a3b8;--pr:#60a5fa;--ok:#4ade80;--okbg:#14532d;--no:#f87171;--nobg:#7f1d1d;--bd:#334155}}
+:root{
+  --bg:#f2f5fb;--card:#ffffff;--tx:#0f1b3d;--mu:#64748b;--bd:#e3e9f4;
+  --navy:#0b1f4b;--navy2:#13306f;--pr:#1d4ed8;--pr2:#3b82f6;--gold:#e5a400;--gold2:#f7c53a;--goldbg:#fff5d1;
+  --ok:#15803d;--okbg:#dcfce7;--no:#b91c1c;--nobg:#fee2e2;--inbg:#f8fafd;
+  --sh:0 1px 2px rgba(15,27,61,.05),0 6px 20px rgba(15,27,61,.06);--shh:0 10px 30px rgba(29,78,216,.18);
+  --r:16px;--sbw:268px;
+}
+:root[data-theme=dark]{
+  --bg:#080f22;--card:#0f1a35;--tx:#e8eefc;--mu:#94a3c7;--bd:#1f2e57;
+  --pr:#60a5fa;--pr2:#3b82f6;--goldbg:rgba(247,197,58,.14);--ok:#4ade80;--okbg:rgba(34,197,94,.16);--no:#fca5a5;--nobg:rgba(239,68,68,.18);
+  --inbg:#0b1530;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);--shh:0 10px 30px rgba(59,130,246,.25);
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
-header{background:var(--pr);color:#fff;padding:14px 20px}
-@media (prefers-color-scheme:dark){header{background:#1e3a8a}}
-header h1{margin:0;font-size:18px}header p{margin:2px 0 0;font-size:12px;opacity:.9}
-nav{display:flex;gap:6px;padding:10px 20px 0;max-width:1000px;margin:auto;flex-wrap:wrap}
-nav button{border:0;background:transparent;color:var(--mu);font-size:15px;font-weight:600;padding:10px 18px;border-radius:8px 8px 0 0;cursor:pointer}
-nav button.on{background:var(--card);color:var(--pr)}
-main{max-width:1000px;margin:auto;padding:0 20px 40px}
-.card{background:var(--card);border-radius:0 12px 12px 12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:16px}
-.card h2{margin:0 0 12px;font-size:16px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stat b{display:block;font-size:26px}.stat span{font-size:12px;color:var(--mu)}
-label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
-input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;font-size:14px;background:var(--card);color:var(--tx)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;transition:background .3s,color .3s}
+a{color:var(--pr)}
+.hidden{display:none!important}
+button{font-family:inherit}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ---------- LOGIN ---------- */
+#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.l-art{background:radial-gradient(circle at 20% 15%,#1d4ed8 0,transparent 45%),radial-gradient(circle at 85% 85%,rgba(247,197,58,.35) 0,transparent 40%),linear-gradient(160deg,#071638,#0b1f4b 55%,#13306f);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.l-art .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px}
+.logo i{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1200;display:grid;place-items:center;font-size:22px}
+.l-art h2{font-size:34px;line-height:1.2;margin:0 0 12px;font-weight:800}
+.l-art h2 span{color:var(--gold2)}
+.l-art p{opacity:.8;max-width:420px;line-height:1.6;margin:0}
+.l-art .big{position:absolute;right:-30px;bottom:30px;font-size:210px;opacity:.07;animation:float 6s ease-in-out infinite}
+.l-form{display:grid;place-items:center;padding:32px;position:relative}
+.l-card{width:100%;max-width:400px;animation:fade .5s}
+.l-card h1{margin:0 0 4px;font-size:26px;font-weight:800}
+.l-card .sub{color:var(--mu);margin:0 0 24px}
+.field{position:relative;margin-bottom:14px}
+.field>i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:16px}
+.field input{padding-left:42px}
+.field .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mu);cursor:pointer;padding:8px;font-size:16px}
+.l-theme{position:absolute;top:18px;right:18px}
+@media(max-width:860px){#login{grid-template-columns:1fr}.l-art{display:none}}
+
+/* ---------- SHELL ---------- */
+.sb{position:fixed;inset:0 auto 0 0;width:var(--sbw);background:linear-gradient(180deg,#0b1f4b,#0a1a40 70%,#07132f);color:#fff;display:flex;flex-direction:column;z-index:50;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.sb-brand{display:flex;align-items:center;gap:12px;padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-brand .logo{display:contents}
+.sb-brand h1{font-size:15px;margin:0;line-height:1.25;font-weight:800}
+.sb-brand p{margin:2px 0 0;font-size:11px;color:#9fb3e0;line-height:1.3}
+.sb-label{font-size:10.5px;letter-spacing:.12em;color:#7f93c4;padding:20px 22px 8px;font-weight:700}
+#sbMenu{padding:0 12px;display:flex;flex-direction:column;gap:4px}
+.mi{display:flex;align-items:center;gap:12px;background:transparent;border:0;color:#c7d4f2;padding:12px 14px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;text-align:left;position:relative;transition:all .2s}
+.mi i{font-size:18px;transition:transform .2s}
+.mi:hover{background:rgba(255,255,255,.08);color:#fff}
+.mi:hover i{transform:scale(1.15)}
+.mi.on{background:linear-gradient(90deg,rgba(247,197,58,.2),rgba(247,197,58,.04));color:#fff}
+.mi.on::before{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--gold2)}
+.mi.on i{color:var(--gold2)}
+.sb-foot{margin-top:auto;padding:14px 12px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:4px}
+.sb-foot .mi{font-size:13px;padding:10px 14px}
+.ov{position:fixed;inset:0;background:rgba(5,12,30,.55);backdrop-filter:blur(2px);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.on{opacity:1;pointer-events:auto}
+.wrap{margin-left:var(--sbw);min-height:100vh;transition:margin .3s cubic-bezier(.4,0,.2,1)}
+body.sbhide .wrap{margin-left:0}
+body.sbhide .sb{transform:translateX(-100%)}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:12px 28px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.top h2{margin:0;font-size:18px;font-weight:800}
+.top .grow{flex:1;min-width:0}
+.top small{color:var(--mu);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);display:grid;place-items:center;cursor:pointer;font-size:18px;transition:all .2s}
+.ib:hover{border-color:var(--pr);color:var(--pr);transform:translateY(-1px);box-shadow:var(--sh)}
+.ic-sun{display:none}:root[data-theme=dark] .ic-sun{display:inline}:root[data-theme=dark] .ic-moon{display:none}
+.chip-u{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);padding:5px 14px 5px 5px;border-radius:30px}
+.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1200;display:grid;place-items:center;font-weight:800}
+.chip-u b{display:block;font-size:12.5px;line-height:1.2;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip-u span{font-size:11px;color:var(--mu);text-transform:capitalize}
+main{padding:24px 28px 48px;max-width:1180px;margin:auto}
+section{animation:fade .4s ease}
+#burger{display:none}
+@media(max-width:900px){
+  .sb{transform:translateX(-100%);box-shadow:0 0 40px rgba(0,0,0,.4)}.sb.open{transform:none}
+  .wrap,body.sbhide .wrap{margin-left:0}
+  body.sbhide .sb{transform:translateX(-100%)}body.sbhide .sb.open{transform:none}
+  #burger{display:grid}#collapse{display:none}
+  .top{padding:10px 16px}main{padding:16px 14px 40px}.chip-u div{display:none}.chip-u{padding:5px}
+}
+
+/* ---------- KOMPONEN ---------- */
+.hero{background:linear-gradient(120deg,var(--navy) 0,var(--navy2) 60%,#1d4ed8);color:#fff;border-radius:var(--r);padding:24px 28px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.hero::after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(247,197,58,.45),transparent 65%)}
+.hero h2{margin:0 0 4px;font-size:22px;font-weight:800}.hero h2 span{color:var(--gold2)}
+.hero p{margin:0;opacity:.8}.hero>i{font-size:56px;color:var(--gold2);opacity:.9;z-index:1;animation:float 5s ease-in-out infinite}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:22px;box-shadow:var(--sh);margin-bottom:18px;transition:box-shadow .25s,transform .25s}
+.card>h2,.h{margin:0 0 14px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px}
+.card>h2 i,.h i{width:32px;height:32px;border-radius:10px;background:var(--goldbg);color:var(--gold);display:grid;place-items:center;font-size:16px}
+:root[data-theme=dark] .card>h2 i,:root[data-theme=dark] .h i{color:var(--gold2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;display:flex;align-items:center;gap:14px;box-shadow:var(--sh);transition:all .25s}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shh);border-color:var(--pr2)}
+.stat .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:21px;flex:none}
+.stat.blue .ico{background:rgba(59,130,246,.15);color:var(--pr)}.stat.green .ico{background:var(--okbg);color:var(--ok)}
+.stat.red .ico{background:var(--nobg);color:var(--no)}.stat.gold .ico{background:var(--goldbg);color:var(--gold)}
+.stat b{display:block;font-size:24px;font-weight:800;line-height:1.1}.stat span{font-size:12px;color:var(--mu)}
+.prog{grid-column:1/-1;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px 18px;box-shadow:var(--sh)}
+.prog small{color:var(--mu);display:flex;justify-content:space-between;margin-bottom:8px;font-weight:600}
+.bar{background:var(--bd);height:9px;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--gold2));border-radius:9px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:640px){.row{grid-template-columns:1fr}}
-.bar{background:var(--bd);height:8px;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-align:middle}
-.scroll{overflow-x:auto}
-.chip{display:inline-block;padding:3px 9px;border-radius:12px;font-size:12px;margin:2px;font-weight:600}
-.chip.ok{background:var(--okbg);color:var(--ok)}.chip.no{background:var(--nobg);color:var(--no)}
-.jrow{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
-.jur{width:70px;flex:none;font-size:12px;font-weight:700;display:flex;align-items:center}
-.cells{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
-.cell{padding:8px;border-radius:8px;font-size:12px;min-height:44px}
-.cell.ok{background:var(--okbg)}.cell.no{background:var(--nobg);color:var(--no)}
-.cell small{display:block;color:var(--mu);word-break:break-word}
-.kelas-box{border:1px solid var(--bd);border-radius:8px;padding:10px;margin-top:6px}
-.kelas-box .jr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:4px 0}
-.kelas-box .jr strong{width:70px;font-size:12px}
-.kelas-box label{display:inline-flex;gap:5px;align-items:center;margin:0;font-weight:500}
-.kelas-box input{width:auto}
-.btn{background:var(--pr);color:#fff;border:0;padding:12px 22px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;margin-top:18px}
-@media (prefers-color-scheme:dark){.btn{background:#2563eb}}
-.btn.sec{background:transparent;color:var(--pr);border:1px solid var(--pr);padding:8px 14px;font-size:13px;margin:0}
-.btn.del{background:var(--no);padding:5px 10px;font-size:12px;margin:0}
-.btn:disabled{opacity:.6;cursor:wait}
-.msg{padding:12px;border-radius:8px;margin-top:14px;font-size:14px}.msg.ok{background:var(--okbg)}.msg.no{background:var(--nobg)}
+label{display:block;font-size:12.5px;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--bd);border-radius:12px;font:inherit;font-size:14px;background:var(--inbg);color:var(--tx);transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pr2);box-shadow:0 0 0 4px rgba(59,130,246,.18);background:var(--card)}
+input[type=checkbox]{width:auto;accent-color:var(--pr);cursor:pointer}
+textarea{min-height:96px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;border:0;padding:12px 22px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;margin-top:16px;transition:all .2s;box-shadow:0 4px 14px rgba(29,78,216,.28)}
+:root[data-theme=dark] .btn{color:#06122e}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shh);filter:brightness(1.06)}.btn:active{transform:none}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1200;box-shadow:0 4px 14px rgba(229,164,0,.35)}
+.btn.sec{background:transparent;color:var(--pr);border:1.5px solid var(--pr);padding:8px 14px;font-size:12.5px;margin:0;box-shadow:none}
+.btn.sec:hover{background:var(--pr);color:#fff}:root[data-theme=dark] .btn.sec:hover{color:#06122e}
+.btn.del{background:var(--no);color:#fff;padding:6px 11px;font-size:12px;margin:0;box-shadow:none}
+:root[data-theme=dark] .btn.del{color:#2a0a0a}
+.btn.sm{padding:5px 10px;font-size:12px;margin:0}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.block{width:100%}
+.msg{padding:12px 14px;border-radius:12px;margin-top:14px;font-size:13.5px;animation:fade .3s;border:1px solid transparent}
+.msg.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.msg.no{background:var(--nobg);color:var(--no);border-color:var(--no)}
+.msg textarea{color:var(--tx)}
 .hint{font-size:12px;color:var(--mu);margin-top:4px}
-.hidden{display:none}
-.badge{background:#f59e0b;color:#fff;border-radius:10px;padding:1px 8px;font-size:11px;margin-left:6px}
-textarea{width:100%;min-height:90px;border:1px solid var(--bd);border-radius:8px;padding:10px;background:var(--card);color:var(--tx);font:13px system-ui}
-.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-#login{max-width:400px;margin:60px auto;padding:0 20px}
-#login .card{border-radius:12px}
-.hbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.hbar .u{font-size:12px;text-align:right}
-.hbar button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;margin-left:4px}
-td input[type=checkbox]{width:auto;transform:scale(1.2)}
-td select{padding:5px;font-size:12px;width:auto}
-.btn.sm{padding:4px 9px;font-size:12px;margin:0}
+code{background:var(--inbg);border:1px solid var(--bd);padding:1px 6px;border-radius:6px;font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;font-size:12px;margin:3px;font-weight:700}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.no{background:var(--nobg);color:var(--no)}
+.scroll{overflow-x:auto;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--inbg);color:var(--mu);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;position:sticky;top:0}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--bd);vertical-align:middle}
+tr{transition:background .15s}tbody tr:hover,table tr:not(:first-child):hover{background:var(--inbg)}
+td input[type=checkbox]{transform:scale(1.25)}
+td select{padding:6px 8px;font-size:12px;width:auto;border-radius:8px}
+.jrow{display:flex;gap:12px;align-items:stretch;margin-bottom:12px}
+.jur{width:64px;flex:none;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--gold2);border-radius:12px;text-align:center}
+.cells{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px}
+.cell{padding:10px 12px;border-radius:12px;font-size:12px;min-height:52px;border:1px solid transparent;transition:all .2s}
+.cell:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.cell.ok{background:var(--okbg);border-color:rgba(22,163,74,.25)}.cell.ok>b i{color:var(--ok)}
+.cell.no{background:var(--nobg);color:var(--no)}
+.cell small{display:block;color:var(--mu);word-break:break-word;margin-top:2px}
+.cell.no small{color:var(--no);opacity:.85}
+@media(max-width:560px){.jrow{flex-direction:column;gap:6px}.jur{width:auto;padding:6px}}
+.kelas-box{border:1.5px dashed var(--bd);border-radius:14px;padding:12px;margin-top:6px;background:var(--inbg)}
+.kelas-box .jr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:6px 0}
+.kelas-box .jr strong{width:60px;font-size:12px;color:var(--pr)}
+.kelas-box label{display:inline-flex;gap:6px;align-items:center;margin:0;font-weight:600;background:var(--card);border:1.5px solid var(--bd);padding:6px 11px;border-radius:20px;cursor:pointer;transition:all .15s}
+.kelas-box label:hover{border-color:var(--pr2)}.kelas-box label:has(input:checked){background:var(--pr);border-color:var(--pr);color:#fff}
+:root[data-theme=dark] .kelas-box label:has(input:checked){color:#06122e}
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:2px dashed var(--bd);border-radius:16px;padding:28px 16px;cursor:pointer;background:var(--inbg);transition:all .2s;margin:0}
+.drop i{font-size:38px;color:var(--pr)}.drop b{font-size:14px}.drop span{font-size:12px;color:var(--mu)}
+.drop em{font-style:normal;font-weight:700;color:var(--ok);margin-top:6px;word-break:break-all}
+.drop:hover,.drop.over{border-color:var(--gold);background:var(--goldbg);transform:translateY(-2px)}
+.steps{display:flex;align-items:center;gap:10px;margin:22px 0 4px;font-size:16px;font-weight:800}
+.steps:first-child{margin-top:0}
+.steps i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1200;display:grid;place-items:center;font-size:14px;font-style:normal;font-weight:800}
+.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spin{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.loading{color:var(--mu);display:flex;align-items:center;gap:10px}
+.loading .spin{border-color:var(--bd);border-top-color:var(--pr)}
+.tr-click{cursor:pointer}
 </style>
 </head>
 <body>
-<header><div class="hbar">
-  <div><h1 id="hJudul">Pengumpulan Legger Nilai</h1><p id="hSub">Memuat…</p></div>
-  <div class="u hidden" id="hUser"><div id="hNama"></div>
-    <button id="bPw" onclick="gantiPwSaya()">Ganti Password</button><button onclick="logout()">Keluar</button></div>
-</div></header>
 
-<div id="login">
-  <div class="card">
-    <h2>Masuk</h2>
-    <label>Username</label><input id="lUser" autocomplete="username" onkeydown="if(event.key==='Enter')$('lPw').focus()">
-    <label>Password</label><input id="lPw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
-    <button class="btn" id="btnLogin" onclick="login()" style="width:100%">Masuk</button>
-    <button class="btn sec hidden" id="btnTamu" onclick="login(true)" style="width:100%;margin-top:10px">Masuk sebagai pengunjung</button>
-    <div id="lMsg"></div>
+<!-- ============ LOGIN ============ -->
+<div id="login" class="hidden">
+  <div class="l-art">
+    <div class="logo"><i class="bi bi-mortarboard-fill"></i><span id="lJudul">Pengumpulan Legger Nilai</span></div>
+    <div>
+      <h2>Kelola legger nilai <span>lebih mudah</span>, cepat, dan terpantau.</h2>
+      <p id="lSub">Kirim legger, pantau rekapitulasi, dan terima pengingat dalam satu dashboard.</p>
+    </div>
+    <i class="bi bi-journal-check big"></i>
+  </div>
+  <div class="l-form">
+    <button class="ib l-theme" onclick="toggleTema()" title="Mode terang/gelap"><i class="bi bi-moon-stars-fill ic-moon"></i><i class="bi bi-sun-fill ic-sun"></i></button>
+    <div class="l-card">
+      <h1>Selamat datang</h1>
+      <p class="sub">Masuk untuk melanjutkan ke dashboard.</p>
+      <div class="field"><i class="bi bi-person"></i><input id="lUser" placeholder="Username" autocomplete="username" onkeydown="if(event.key==='Enter')$('lPw').focus()"></div>
+      <div class="field"><i class="bi bi-lock"></i><input id="lPw" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+        <button class="eye" type="button" onclick="lihatPw()" title="Tampilkan password"><i class="bi bi-eye" id="eyeI"></i></button></div>
+      <button class="btn block" id="btnLogin" onclick="login()"><i class="bi bi-box-arrow-in-right"></i> Masuk</button>
+      <button class="btn sec block hidden" id="btnTamu" onclick="login(true)" style="margin-top:10px;padding:11px"><i class="bi bi-eye"></i> Masuk sebagai pengunjung</button>
+      <div id="lMsg"></div>
+    </div>
   </div>
 </div>
 
-<nav id="nav" class="hidden"></nav>
-<main id="mainApp" class="hidden">
+<!-- ============ SHELL ============ -->
+<div id="shell" class="hidden">
+  <aside class="sb" id="sb">
+    <div class="sb-brand">
+      <div class="logo"><i class="bi bi-mortarboard-fill"></i></div>
+      <div><h1 id="hJudul">Pengumpulan Legger Nilai</h1><p id="hSub">Memuat…</p></div>
+    </div>
+    <div class="sb-label">MENU</div>
+    <div id="sbMenu"></div>
+    <div class="sb-foot">
+      <button class="mi" id="bPw" onclick="gantiPwSaya()"><i class="bi bi-key-fill"></i><span>Ganti Password</span></button>
+      <button class="mi" onclick="logout()"><i class="bi bi-box-arrow-left"></i><span>Keluar</span></button>
+    </div>
+  </aside>
+  <div class="ov" id="ov" onclick="closeSb()"></div>
+
+  <div class="wrap">
+    <header class="top">
+      <button class="ib" id="burger" onclick="toggleSb()" aria-label="Menu"><i class="bi bi-list"></i></button>
+      <button class="ib" id="collapse" onclick="toggleSb()" aria-label="Menu" title="Sembunyikan/tampilkan sidebar"><i class="bi bi-layout-sidebar-inset"></i></button>
+      <div class="grow"><h2 id="pgTitle">Beranda</h2><small id="pgSub"></small></div>
+      <button class="ib" onclick="toggleTema()" title="Mode terang/gelap"><i class="bi bi-moon-stars-fill ic-moon"></i><i class="bi bi-sun-fill ic-sun"></i></button>
+      <div class="chip-u"><div class="av" id="avatar">A</div><div><b id="hNama"></b><span id="hRole"></span></div></div>
+    </header>
+
+    <main id="mainApp">
 
 <!-- ============ BERANDA ============ -->
-<section id="beranda">
-  <div class="card"><div class="stats" id="stats"></div></div>
+<section id="beranda" class="hidden">
+  <div class="hero">
+    <div><h2>Halo, <span id="welNama"></span> 👋</h2><p id="welSub">Pantau progres pengumpulan legger nilai secara real-time.</p></div>
+    <i class="bi bi-bar-chart-line-fill"></i>
+  </div>
+  <div class="stats" id="stats"></div>
   <div class="card">
-    <h2>Rekapitulasi per Mata Pelajaran</h2>
+    <h2><i class="bi bi-table"></i>Rekapitulasi per Mata Pelajaran</h2>
     <div class="row">
       <div><label>Angkatan</label><select id="fAng" onchange="onAng()"></select></div>
       <div><label>Mata Pelajaran</label><select id="fMap" onchange="renderDetail()"></select></div>
     </div>
-    <div class="scroll" style="margin-top:14px"><table id="tblMapel"></table></div>
+    <div class="scroll" style="margin-top:16px"><table id="tblMapel"></table></div>
   </div>
   <div class="card">
-    <h2 id="dTitle">Detail Kelas</h2>
-    <div id="detail">Memuat data…</div>
+    <h2 id="dTitleW"><i class="bi bi-grid-3x3-gap-fill"></i><span id="dTitle">Detail Kelas</span></h2>
+    <div id="detail" class="loading"><div class="spin"></div> Memuat data…</div>
   </div>
   <div class="card">
-    <h2>Pengingat: Belum Mengumpulkan</h2>
+    <h2><i class="bi bi-bell-fill"></i>Pengingat: Belum Mengumpulkan</h2>
     <div id="pengingat"></div>
     <div id="boxTeks" class="hidden">
       <label>Teks pengingat (khusus admin, siap disalin ke grup WhatsApp)</label>
       <textarea id="teksIng" readonly></textarea>
-      <button class="btn sec" style="margin-top:8px" onclick="salin()">Salin Teks</button>
+      <button class="btn sec" style="margin-top:10px" onclick="salin(this)"><i class="bi bi-clipboard"></i> Salin Teks</button>
     </div>
   </div>
 </section>
@@ -112,7 +271,7 @@ td select{padding:5px;font-size:12px;width:auto}
 <!-- ============ UPLOAD ============ -->
 <section id="upload" class="hidden">
   <div class="card">
-    <h2>1. Biodata Guru</h2>
+    <div class="steps"><i>1</i>Biodata Guru</div>
     <label>Nama Guru (beserta gelar) *</label>
     <input id="nama" placeholder="Ketik nama lengkap Anda" autocomplete="name">
     <div class="row">
@@ -121,18 +280,18 @@ td select{padding:5px;font-size:12px;width:auto}
     </div>
     <label>Email *</label><input id="email" type="email" placeholder="nama@email.com">
 
-    <h2 style="margin-top:24px">2. Mata Pelajaran &amp; Kelas yang Diampu</h2>
+    <div class="steps"><i>2</i>Mata Pelajaran &amp; Kelas yang Diampu</div>
     <label>Mata Pelajaran *</label>
     <select id="uMapel" onchange="onUMapel()"><option value="">— Pilih mata pelajaran —</option></select>
     <label>Kelas yang diampu * <span class="hint" id="kHint">(pilih mata pelajaran terlebih dahulu)</span></label>
     <div class="kelas-box" id="kelasBox"><span class="hint">Belum ada pilihan.</span></div>
 
-    <h2 style="margin-top:24px">3. Berkas Legger</h2>
-    <input id="berkas" type="file" accept=".xlsx,.xls,.ods,.csv,.pdf">
-    <div class="hint" id="fHint">Format: xlsx, xls, ods, csv, pdf.</div>
+    <div class="steps"><i>3</i>Berkas Legger</div>
+    <label class="drop" id="drop" for="berkas"><i class="bi bi-cloud-arrow-up-fill"></i><b>Klik atau seret berkas ke sini</b><span id="fHint">Format: xlsx, xls, ods, csv, pdf.</span><em id="fName"></em></label>
+    <input id="berkas" type="file" accept=".xlsx,.xls,.ods,.csv,.pdf" hidden onchange="updFile()">
     <div class="hint">Satu berkas dapat dipakai untuk beberapa kelas. Jika kelas &amp; mapel yang sama sudah pernah dikirim, data lama akan diperbarui.</div>
 
-    <button class="btn" id="btnKirim" onclick="kirim()">Kirim Legger</button>
+    <button class="btn gold" id="btnKirim" onclick="kirim()"><i class="bi bi-send-fill"></i> Kirim Legger</button>
     <div id="hasil"></div>
   </div>
 </section>
@@ -140,30 +299,30 @@ td select{padding:5px;font-size:12px;width:auto}
 <!-- ============ ADMIN ============ -->
 <section id="admin" class="hidden">
   <div class="card">
-    <h2>Panel Admin</h2>
-    <p class="hint">Atur <b>kelas, mata pelajaran, jurusan, dan pengaturan</b> di Spreadsheet (sheet <i>Kelas</i>, <i>Mapel</i>, <i>Jurusan</i>, <i>Pengaturan</i>). Akun juga dapat diatur lewat sheet <i>Akun</i>. Setelah mengubah sheet, klik Muat Ulang.</p>
+    <h2><i class="bi bi-sliders"></i>Panel Admin</h2>
+    <p class="hint" style="margin-top:0">Atur <b>kelas, mata pelajaran, jurusan, dan pengaturan</b> di Spreadsheet (sheet <i>Kelas</i>, <i>Mapel</i>, <i>Jurusan</i>, <i>Pengaturan</i>). Akun juga dapat diatur lewat sheet <i>Akun</i>. Setelah mengubah sheet, klik Muat Ulang.</p>
     <div id="aWarn"></div>
-    <div class="flex">
-      <a id="lnkSheet" target="_blank" rel="noopener"><button class="btn sec">Buka Spreadsheet</button></a>
-      <a id="lnkFolder" target="_blank" rel="noopener"><button class="btn sec">Buka Folder Drive</button></a>
-      <button class="btn sec" onclick="muatUlang()">Muat Ulang Data &amp; Master</button>
+    <div class="flex" style="margin-top:12px">
+      <a id="lnkSheet" target="_blank" rel="noopener" style="text-decoration:none"><button class="btn sec"><i class="bi bi-file-earmark-spreadsheet"></i> Buka Spreadsheet</button></a>
+      <a id="lnkFolder" target="_blank" rel="noopener" style="text-decoration:none"><button class="btn sec"><i class="bi bi-folder2-open"></i> Buka Folder Drive</button></a>
+      <button class="btn sec" onclick="muatUlang()"><i class="bi bi-arrow-clockwise"></i> Muat Ulang Data &amp; Master</button>
     </div>
   </div>
 
   <div class="card">
-    <h2>Akun &amp; Hak Akses Menu</h2>
-    <p class="hint">Beri tanda centang pada menu yang boleh diakses. Perubahan tersimpan otomatis. Admin selalu dapat mengakses semua menu.</p>
-    <div class="flex" style="margin-bottom:8px">
-      <input id="kCari" placeholder="Cari username / nama…" oninput="renderAkun()" style="max-width:280px">
+    <h2><i class="bi bi-people-fill"></i>Akun &amp; Hak Akses Menu</h2>
+    <p class="hint" style="margin-top:0">Beri tanda centang pada menu yang boleh diakses. Perubahan tersimpan otomatis. Admin selalu dapat mengakses semua menu.</p>
+    <div class="flex" style="margin:10px 0">
+      <input id="kCari" placeholder="Cari username / nama…" oninput="renderAkun()" style="max-width:260px">
       <span class="hint">Atur massal semua guru:</span>
-      <label style="margin:0;font-weight:500"><input type="checkbox" id="mB" checked style="width:auto"> Beranda</label>
-      <label style="margin:0;font-weight:500"><input type="checkbox" id="mU" checked style="width:auto"> Upload</label>
+      <label style="margin:0;font-weight:600;display:inline-flex;gap:5px"><input type="checkbox" id="mB" checked> Beranda</label>
+      <label style="margin:0;font-weight:600;display:inline-flex;gap:5px"><input type="checkbox" id="mU" checked> Upload</label>
       <button class="btn sec sm" onclick="menuMassal('guru')">Terapkan ke semua guru</button>
     </div>
     <div class="scroll"><table id="tAkun"></table></div>
     <div id="akMsg"></div>
 
-    <h2 style="margin-top:22px">Tambah Akun</h2>
+    <div class="steps" style="margin-top:26px"><i class="bi bi-person-plus-fill" style="font-size:14px"></i>Tambah Akun</div>
     <div class="row">
       <div><label>Username</label><input id="nU" placeholder="mis. budi.s"></div>
       <div><label>Password (min. 6)</label><input id="nP" placeholder="password"></div>
@@ -172,28 +331,32 @@ td select{padding:5px;font-size:12px;width:auto}
       <div><label>Nama Lengkap</label><input id="nN"></div>
       <div><label>Hak Akses</label><select id="nR"><option>guru</option><option>pengunjung</option><option>admin</option></select></div>
     </div>
-    <div class="flex" style="margin-top:8px">
-      <label style="margin:0;font-weight:500"><input type="checkbox" id="nB" checked style="width:auto"> Beranda</label>
-      <label style="margin:0;font-weight:500"><input type="checkbox" id="nUp" checked style="width:auto"> Upload</label>
-      <button class="btn sec" onclick="tambahAkun()">Tambah Akun</button>
+    <div class="flex" style="margin-top:12px">
+      <label style="margin:0;font-weight:600;display:inline-flex;gap:5px"><input type="checkbox" id="nB" checked> Beranda</label>
+      <label style="margin:0;font-weight:600;display:inline-flex;gap:5px"><input type="checkbox" id="nUp" checked> Upload</label>
+      <button class="btn sec" onclick="tambahAkun()"><i class="bi bi-plus-lg"></i> Tambah Akun</button>
     </div>
 
-    <h2 style="margin-top:22px">Tambah Banyak Guru Sekaligus</h2>
+    <div class="steps" style="margin-top:26px"><i class="bi bi-people-fill" style="font-size:14px"></i>Tambah Banyak Guru Sekaligus</div>
     <p class="hint">Satu guru per baris: <code>Nama</code> atau <code>Nama, username, password</code>. Dapat ditempel dari Excel. Username dan password otomatis dibuat bila dikosongkan.</p>
     <textarea id="mTeks" placeholder="Budi Santoso, S.Pd&#10;Siti Aminah, S.Kom, siti, rahasia1"></textarea>
-    <button class="btn sec" style="margin-top:8px" onclick="tambahMassal()">Buat Akun Guru</button>
+    <button class="btn sec" style="margin-top:10px" onclick="tambahMassal()"><i class="bi bi-person-lines-fill"></i> Buat Akun Guru</button>
     <div id="mHasil"></div>
   </div>
 
   <div class="card">
-    <h2>Data Pengumpulan</h2>
+    <h2><i class="bi bi-inboxes-fill"></i>Data Pengumpulan</h2>
     <input id="aCari" placeholder="Cari guru / mapel / kelas…" oninput="renderAdminTabel()">
-    <div class="scroll" style="margin-top:10px"><table id="aTabel"></table></div>
+    <div class="scroll" style="margin-top:12px"><table id="aTabel"></table></div>
   </div>
 </section>
-</main>
+
+    </main>
+  </div>
+</div>
 
 <script>
+
 // >>> GANTI dengan URL Web App Apps Script Anda (berakhiran /exec) <<<
 const API_URL = 'https://script.google.com/macros/s/AKfycbwa1sEPStrf9iRl-NgI5rgzUV4Bq3apgsKHvOitLxc5B_dLj505lD_Ow4xlPSjRNu2r/exec';
 
@@ -212,36 +375,56 @@ try { TOKEN = sessionStorage.getItem('tok') || ''; } catch (e) {}
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isAdmin = () => !!USER && USER.role === 'admin';
-const MENU = [['beranda', 'Beranda'], ['upload', 'Upload'], ['admin', 'Admin']];
+const MENU = [['beranda', 'Beranda', 'grid-1x2-fill', 'Ringkasan dan rekapitulasi pengumpulan'], ['upload', 'Upload', 'cloud-arrow-up-fill', 'Kirim legger nilai'], ['admin', 'Admin', 'shield-lock-fill', 'Kelola akun, hak akses, dan data']];
 
 function simpanToken(t) { TOKEN = t; try { t ? sessionStorage.setItem('tok', t) : sessionStorage.removeItem('tok'); } catch (e) {} }
 
 function tab(t) {
-  MENU.forEach(([k]) => { $(k).classList.toggle('hidden', k !== t); const b = $('t-' + k); if (b) b.classList.toggle('on', k === t); });
+  MENU.forEach(([k, n, ic, sub]) => {
+    const on = k === t; $(k).classList.toggle('hidden', !on);
+    const b = $('t-' + k); if (b) b.classList.toggle('on', on);
+    if (on) { $('pgTitle').textContent = n; $('pgSub').textContent = sub; }
+  });
+  closeSb(); window.scrollTo({ top: 0 });
   if (t === 'beranda') muatRekap();
   if (t === 'admin') loadAdmin();
 }
 
+/* ---------- Tema & sidebar ---------- */
+function toggleTema() {
+  const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem('tema', t); } catch (e) {}
+}
+const mobile = () => window.innerWidth <= 900;
+function toggleSb() {
+  if (mobile()) { $('sb').classList.toggle('open'); $('ov').classList.toggle('on', $('sb').classList.contains('open')); }
+  else document.body.classList.toggle('sbhide');
+}
+function closeSb() { $('sb').classList.remove('open'); $('ov').classList.remove('on'); }
+function lihatPw() { const p = $('lPw'), t = p.type === 'password'; p.type = t ? 'text' : 'password'; $('eyeI').className = 'bi ' + (t ? 'bi-eye-slash' : 'bi-eye'); }
+function updFile() { const f = $('berkas').files[0]; $('fName').innerHTML = f ? '<i class="bi bi-file-earmark-check-fill" style="font-size:16px;color:inherit"></i> ' + esc(f.name) : ''; }
+
 /* ---------- Login & sesi ---------- */
 function tampilLogin(pesan) {
   USER = null; M = null;
-  $('login').classList.remove('hidden'); $('nav').classList.add('hidden'); $('mainApp').classList.add('hidden'); $('hUser').classList.add('hidden');
-  $('lMsg').innerHTML = pesan ? `<div class="msg no">${esc(pesan)}</div>` : '';
+  $('login').classList.remove('hidden'); $('shell').classList.add('hidden');
+  $('lMsg').innerHTML = pesan ? `<div class="msg no"><i class="bi bi-exclamation-triangle-fill"></i> ${esc(pesan)}</div>` : '';
   $('btnTamu').classList.toggle('hidden', !TAMU_OK);
 }
 
 function mulaiSesi(user) {
   USER = user;
-  $('login').classList.add('hidden'); $('hUser').classList.remove('hidden');
-  $('hNama').textContent = `${user.nama} (${user.role})`;
+  $('login').classList.add('hidden'); $('shell').classList.remove('hidden');
+  $('hNama').textContent = user.nama; $('hRole').textContent = user.role;
+  $('avatar').textContent = (user.nama || '?').trim().charAt(0).toUpperCase();
+  $('welNama').textContent = user.nama;
   $('bPw').classList.toggle('hidden', user.username === '__tamu__');
   const boleh = MENU.filter(([k]) => user.menu[k]);
-  $('nav').innerHTML = boleh.map(([k, n]) => `<button id="t-${k}" onclick="tab('${k}')">${n}</button>`).join('');
-  $('nav').classList.toggle('hidden', !boleh.length);
-  $('mainApp').classList.remove('hidden');
+  $('sbMenu').innerHTML = boleh.map(([k, n, ic]) => `<button class="mi" id="t-${k}" onclick="tab('${k}')"><i class="bi bi-${ic}"></i><span>${n}</span></button>`).join('');
   MENU.forEach(([k]) => $(k).classList.add('hidden'));
   if (user.pwDefault) alert('Anda masih memakai password bawaan. Segera ganti lewat tombol "Ganti Password".');
-  if (!boleh.length) { $('beranda').classList.remove('hidden'); $('beranda').innerHTML = '<div class="card">Akun Anda belum diberi akses ke menu apa pun. Hubungi admin.</div>'; return; }
+  if (!boleh.length) { $('beranda').classList.remove('hidden'); $('beranda').innerHTML = '<div class="card"><h2><i class="bi bi-lock-fill"></i>Belum ada akses</h2>Akun Anda belum diberi akses ke menu apa pun. Hubungi admin.</div>'; return; }
   apiPost('init').then(d => { M = d; initUI(); tab(boleh[0][0]); })
     .catch(e => { simpanToken(''); tampilLogin(e.message); });
 }
@@ -250,7 +433,7 @@ function login(tamu) {
   $('btnLogin').disabled = true; $('lMsg').innerHTML = '';
   apiPost('login', { username: $('lUser').value.trim(), password: $('lPw').value, tamu: !!tamu }).then(r => {
     simpanToken(r.token); $('lPw').value = ''; $('btnLogin').disabled = false; mulaiSesi(r.user);
-  }).catch(e => { $('btnLogin').disabled = false; $('lMsg').innerHTML = `<div class="msg no">${esc(e.message)}</div>`; });
+  }).catch(e => { $('btnLogin').disabled = false; $('lMsg').innerHTML = `<div class="msg no"><i class="bi bi-exclamation-triangle-fill"></i> ${esc(e.message)}</div>`; });
 }
 function logout() { if (TOKEN) apiPost('logout').catch(() => {}); simpanToken(''); location.reload(); }
 
@@ -263,16 +446,18 @@ function gantiPwSaya() {
 // Muat info aplikasi (publik), lalu pulihkan sesi bila ada token
 apiGet('info').then(d => {
   TAMU_OK = !!d.tamu;
-  $('hJudul').textContent = d.app.nama; document.title = d.app.nama;
-  $('hSub').textContent = [d.app.sekolah, d.app.tahun].filter(Boolean).join(' · ') || 'Silakan masuk';
+  const sub = [d.app.sekolah, d.app.tahun].filter(Boolean).join(' · ');
+  $('hJudul').textContent = d.app.nama; $('lJudul').textContent = d.app.nama; document.title = d.app.nama;
+  $('hSub').textContent = sub || 'Dashboard legger nilai'; if (sub) $('lSub').textContent = sub;
   if (!TOKEN) return tampilLogin();
   apiPost('me').then(r => mulaiSesi(r.user)).catch(() => { simpanToken(''); tampilLogin(); });
-}).catch(e => { $('hSub').textContent = 'Gagal terhubung ke server. Periksa API_URL.'; tampilLogin('Gagal terhubung: ' + e.message); });
+}).catch(e => { tampilLogin('Gagal terhubung ke server. Periksa API_URL. (' + e.message + ')'); });
 
 function initUI() {
   $('hJudul').textContent = M.app.nama;
   $('hSub').textContent = [M.app.sekolah, M.app.tahun].filter(Boolean).join(' · ') || 'Kirim legger nilai dan pantau rekapitulasi';
   if (USER && USER.role === 'guru' && !$('nama').value) $('nama').value = USER.nama;
+  const ws = $('welSub'); if (ws && M.app.tahun) ws.textContent = M.app.tahun + ' — pantau progres pengumpulan legger nilai.';
   document.title = M.app.nama;
   const a0 = $('fAng').value;
   $('fAng').innerHTML = M.angkatan.map(a => `<option>${esc(a)}</option>`).join('');
@@ -310,8 +495,9 @@ function renderAll() {
   M.angkatan.forEach(a => { target += M.mapel[a].length * kelasAng(a).length;
     M.mapel[a].forEach(m => ok += new Set(sudah(a, m).map(s => s.kelas)).size); });
   const pct = target ? Math.round(ok / target * 100) : 0;
-  $('stats').innerHTML = [['Target legger', target], ['Sudah terkumpul', ok], ['Belum terkumpul', target - ok], ['Progres', pct + '%']]
-    .map(x => `<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+  const ST = [['Target legger', target, 'bullseye', 'blue'], ['Sudah terkumpul', ok, 'check2-circle', 'green'], ['Belum terkumpul', target - ok, 'hourglass-split', 'red'], ['Progres', pct + '%', 'graph-up-arrow', 'gold']];
+  $('stats').innerHTML = ST.map(x => `<div class="stat ${x[3]}"><div class="ico"><i class="bi bi-${x[2]}"></i></div><div><b>${x[1]}</b><span>${x[0]}</span></div></div>`).join('') +
+    `<div class="prog"><small><span>Progres keseluruhan</span><span>${ok} dari ${target} legger</span></small><div class="bar"><i style="width:${pct}%"></i></div></div>`;
   renderDetail();
 }
 
@@ -320,11 +506,11 @@ function renderMapelTable() {
   $('tblMapel').innerHTML = '<tr><th>Mata Pelajaran</th><th>Terkumpul</th><th style="width:30%">Progres</th></tr>' +
     (M.mapel[a] || []).map((m, i) => {
       const n = new Set(sudah(a, m).map(s => s.kelas)).size, p = tot ? Math.round(n / tot * 100) : 0;
-      return `<tr style="cursor:pointer" onclick="pilihMapel(${i})"><td>${esc(m)}</td><td>${n} / ${tot}</td>
+      return `<tr class="tr-click" onclick="pilihMapel(${i})"><td>${esc(m)}</td><td>${n} / ${tot}</td>
         <td><div class="bar"><i style="width:${p}%"></i></div></td></tr>`;
     }).join('');
 }
-function pilihMapel(i) { $('fMap').selectedIndex = i; renderDetail(); $('dTitle').scrollIntoView({behavior:'smooth'}); }
+function pilihMapel(i) { $('fMap').selectedIndex = i; renderDetail(); $('dTitleW').scrollIntoView({behavior:'smooth',block:'center'}); }
 
 function renderDetail() {
   const a = $('fAng').value, m = $('fMap').value;
@@ -336,8 +522,8 @@ function renderDetail() {
   $('detail').innerHTML = jurList(a).map(j => {
     const cells = kelasAng(a).filter(k => k.jurusan === j).map(k => {
       const s = by[k.nama];
-      if (s) return `<div class="cell ok"><b>${esc(k.nama)}</b> ✔<small>${esc(s.guru)}</small><small>${esc(s.tgl)}` +
-        (isAdmin() && s.link ? ` · <a href="${esc(s.link)}" target="_blank" rel="noopener">berkas</a>` : '') +
+      if (s) return `<div class="cell ok"><b>${esc(k.nama)}</b> <i class="bi bi-check-circle-fill"></i><small>${esc(s.guru)}</small><small>${esc(s.tgl)}` +
+        (isAdmin() && s.link ? ` · <a href="${esc(s.link)}" target="_blank" rel="noopener"><i class="bi bi-paperclip"></i> berkas</a>` : '') +
         (isAdmin() && s.wa ? `<br>WA: ${esc(s.wa)}` : '') + `</small></div>`;
       belum.push(k.nama);
       return `<div class="cell no"><b>${esc(k.nama)}</b><small>Belum mengumpulkan</small></div>`;
@@ -347,15 +533,15 @@ function renderDetail() {
 
   $('boxTeks').classList.toggle('hidden', !isAdmin());
   if (!belum.length) {
-    $('pengingat').innerHTML = '<span class="chip ok">Semua kelas sudah mengumpulkan 🎉</span>';
+    $('pengingat').innerHTML = '<span class="chip ok"><i class="bi bi-trophy-fill"></i> Semua kelas sudah mengumpulkan</span>';
     $('teksIng').value = `Legger nilai ${a} ${m} sudah lengkap. Terima kasih.`;
   } else {
     $('pengingat').innerHTML = `<p style="margin:0 0 6px"><b>${esc(a)} ${esc(m)}</b> — ${belum.length} kelas belum:</p>` +
-      belum.map(k => `<span class="chip no">${esc(k)}</span>`).join('');
+      belum.map(k => `<span class="chip no"><i class="bi bi-clock-history"></i> ${esc(k)}</span>`).join('');
     $('teksIng').value = `Yth. Bapak/Ibu Guru,\nMohon segera mengumpulkan legger nilai mata pelajaran ${a} ${m} untuk kelas: ${belum.join(', ')}.\nUpload melalui aplikasi pengumpulan legger. Terima kasih.`;
   }
 }
-function salin() { $('teksIng').select(); document.execCommand('copy'); }
+function salin(btn) { $('teksIng').select(); document.execCommand('copy'); const t = btn.innerHTML; btn.innerHTML = '<i class="bi bi-check2"></i> Tersalin'; setTimeout(() => btn.innerHTML = t, 1400); }
 
 /* ---------- UPLOAD ---------- */
 function onUMapel() {
@@ -390,14 +576,14 @@ function kirim() {
   if (file.size > M.maksMB * 1048576) return tampil('no', `Ukuran berkas maksimal ${M.maksMB} MB.`);
   const i = v.indexOf('|');
   f.angkatan = v.slice(0, i); f.mapel = v.slice(i + 1); f.kelas = kelas;
-  $('btnKirim').disabled = true; tampil('ok', 'Mengunggah berkas… mohon tunggu.');
+  $('btnKirim').disabled = true; tampil('ok', '<span class="loading"><span class="spin"></span> Mengunggah berkas… mohon tunggu.</span>');
   const rd = new FileReader();
   rd.onload = () => {
     f.base64 = String(rd.result).split(',')[1]; f.fileName = file.name; f.mimeType = file.type;
     apiPost('kirim', f).then(r => {
       $('btnKirim').disabled = false;
-      tampil('ok', `Berhasil dikirim ✔ (${r.baru} kelas baru, ${r.diperbarui} diperbarui).`);
-      $('berkas').value = ''; document.querySelectorAll('.ck').forEach(c => c.checked = false);
+      tampil('ok', `<i class="bi bi-check-circle-fill"></i> Berhasil dikirim (${r.baru} kelas baru, ${r.diperbarui} diperbarui).`);
+      $('berkas').value = ''; updFile(); document.querySelectorAll('.ck').forEach(c => c.checked = false);
     }).catch(e => { $('btnKirim').disabled = false; tampil('no', 'Gagal: ' + esc(e.message)); });
   };
   rd.onerror = () => { $('btnKirim').disabled = false; tampil('no', 'Berkas tidak dapat dibaca.'); };
@@ -494,6 +680,15 @@ function hapus(i) {
   if (!confirm(`Hapus data ${r.angkatan} ${r.mapel} — ${r.kelas} (${r.guru})?`)) return;
   apiPost('hapus', { angkatan: r.angkatan, mapel: r.mapel, kelas: r.kelas }).then(loadAdmin).catch(e => alert(e.message));
 }
+
+/* ---------- Drag & drop berkas ---------- */
+(function () {
+  const d = $('drop');
+  ['dragenter', 'dragover'].forEach(ev => d.addEventListener(ev, e => { e.preventDefault(); d.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => d.addEventListener(ev, e => { e.preventDefault(); d.classList.remove('over'); }));
+  d.addEventListener('drop', e => { if (e.dataTransfer.files.length) { $('berkas').files = e.dataTransfer.files; updFile(); } });
+  window.addEventListener('resize', () => { if (!mobile()) closeSb(); });
+})();
 </script>
 </body>
 </html>
