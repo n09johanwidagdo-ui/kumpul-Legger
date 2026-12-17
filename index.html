@@ -52,16 +52,36 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-ali
 .badge{background:#f59e0b;color:#fff;border-radius:10px;padding:1px 8px;font-size:11px;margin-left:6px}
 textarea{width:100%;min-height:90px;border:1px solid var(--bd);border-radius:8px;padding:10px;background:var(--card);color:var(--tx);font:13px system-ui}
 .flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#login{max-width:400px;margin:60px auto;padding:0 20px}
+#login .card{border-radius:12px}
+.hbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hbar .u{font-size:12px;text-align:right}
+.hbar button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;margin-left:4px}
+td input[type=checkbox]{width:auto;transform:scale(1.2)}
+td select{padding:5px;font-size:12px;width:auto}
+.btn.sm{padding:4px 9px;font-size:12px;margin:0}
 </style>
 </head>
 <body>
-<header><h1 id="hJudul">Pengumpulan Legger Nilai</h1><p id="hSub">Memuat…</p></header>
-<nav>
-  <button id="t-beranda" class="on" onclick="tab('beranda')">Beranda</button>
-  <button id="t-upload" onclick="tab('upload')">Upload</button>
-  <button id="t-admin" onclick="tab('admin')">Admin</button>
-</nav>
-<main>
+<header><div class="hbar">
+  <div><h1 id="hJudul">Pengumpulan Legger Nilai</h1><p id="hSub">Memuat…</p></div>
+  <div class="u hidden" id="hUser"><div id="hNama"></div>
+    <button id="bPw" onclick="gantiPwSaya()">Ganti Password</button><button onclick="logout()">Keluar</button></div>
+</div></header>
+
+<div id="login">
+  <div class="card">
+    <h2>Masuk</h2>
+    <label>Username</label><input id="lUser" autocomplete="username" onkeydown="if(event.key==='Enter')$('lPw').focus()">
+    <label>Password</label><input id="lPw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+    <button class="btn" id="btnLogin" onclick="login()" style="width:100%">Masuk</button>
+    <button class="btn sec hidden" id="btnTamu" onclick="login(true)" style="width:100%;margin-top:10px">Masuk sebagai pengunjung</button>
+    <div id="lMsg"></div>
+  </div>
+</div>
+
+<nav id="nav" class="hidden"></nav>
+<main id="mainApp" class="hidden">
 
 <!-- ============ BERANDA ============ -->
 <section id="beranda">
@@ -119,47 +139,63 @@ textarea{width:100%;min-height:90px;border:1px solid var(--bd);border-radius:8px
 
 <!-- ============ ADMIN ============ -->
 <section id="admin" class="hidden">
-  <div class="card" id="aLogin">
-    <h2>Login Admin</h2>
-    <p class="hint">Menu ini khusus admin. Pengunjung/guru cukup memakai menu Beranda dan Upload.</p>
-    <label>Password</label>
-    <input id="aPw" type="password" placeholder="Password admin" onkeydown="if(event.key==='Enter')login()">
-    <button class="btn" id="btnLogin" onclick="login()">Masuk</button>
-    <div id="aMsg"></div>
+  <div class="card">
+    <h2>Panel Admin</h2>
+    <p class="hint">Atur <b>kelas, mata pelajaran, jurusan, dan pengaturan</b> di Spreadsheet (sheet <i>Kelas</i>, <i>Mapel</i>, <i>Jurusan</i>, <i>Pengaturan</i>). Akun juga dapat diatur lewat sheet <i>Akun</i>. Setelah mengubah sheet, klik Muat Ulang.</p>
+    <div id="aWarn"></div>
+    <div class="flex">
+      <a id="lnkSheet" target="_blank" rel="noopener"><button class="btn sec">Buka Spreadsheet</button></a>
+      <a id="lnkFolder" target="_blank" rel="noopener"><button class="btn sec">Buka Folder Drive</button></a>
+      <button class="btn sec" onclick="muatUlang()">Muat Ulang Data &amp; Master</button>
+    </div>
   </div>
 
-  <div id="aPanel" class="hidden">
-    <div class="card">
-      <div class="flex" style="justify-content:space-between">
-        <h2 style="margin:0">Panel Admin</h2>
-        <button class="btn sec" onclick="logout()">Keluar</button>
-      </div>
-      <div id="aWarn"></div>
-      <p class="hint">Atur <b>kelas, mata pelajaran, jurusan, dan pengaturan</b> langsung di Spreadsheet (sheet <i>Kelas</i>, <i>Mapel</i>, <i>Jurusan</i>, <i>Pengaturan</i>). Kolom <i>Aktif</i> diisi YA/TIDAK. Setelah diubah, klik Muat Ulang.</p>
-      <div class="flex">
-        <a id="lnkSheet" target="_blank" rel="noopener"><button class="btn sec">Buka Spreadsheet</button></a>
-        <a id="lnkFolder" target="_blank" rel="noopener"><button class="btn sec">Buka Folder Drive</button></a>
-        <button class="btn sec" onclick="muatUlang()">Muat Ulang Data &amp; Master</button>
-      </div>
+  <div class="card">
+    <h2>Akun &amp; Hak Akses Menu</h2>
+    <p class="hint">Beri tanda centang pada menu yang boleh diakses. Perubahan tersimpan otomatis. Admin selalu dapat mengakses semua menu.</p>
+    <div class="flex" style="margin-bottom:8px">
+      <input id="kCari" placeholder="Cari username / nama…" oninput="renderAkun()" style="max-width:280px">
+      <span class="hint">Atur massal semua guru:</span>
+      <label style="margin:0;font-weight:500"><input type="checkbox" id="mB" checked style="width:auto"> Beranda</label>
+      <label style="margin:0;font-weight:500"><input type="checkbox" id="mU" checked style="width:auto"> Upload</label>
+      <button class="btn sec sm" onclick="menuMassal('guru')">Terapkan ke semua guru</button>
     </div>
-    <div class="card">
-      <h2>Data Pengumpulan</h2>
-      <input id="aCari" placeholder="Cari guru / mapel / kelas…" oninput="renderAdminTabel()">
-      <div class="scroll" style="margin-top:10px"><table id="aTabel"></table></div>
+    <div class="scroll"><table id="tAkun"></table></div>
+    <div id="akMsg"></div>
+
+    <h2 style="margin-top:22px">Tambah Akun</h2>
+    <div class="row">
+      <div><label>Username</label><input id="nU" placeholder="mis. budi.s"></div>
+      <div><label>Password (min. 6)</label><input id="nP" placeholder="password"></div>
     </div>
-    <div class="card">
-      <h2>Ganti Password Admin</h2>
-      <div class="flex"><input id="pwBaru" type="password" placeholder="Password baru (min. 6 karakter)" style="max-width:320px">
-      <button class="btn sec" onclick="gantiPw()">Simpan</button></div>
-      <div id="pwMsg"></div>
+    <div class="row">
+      <div><label>Nama Lengkap</label><input id="nN"></div>
+      <div><label>Hak Akses</label><select id="nR"><option>guru</option><option>pengunjung</option><option>admin</option></select></div>
     </div>
+    <div class="flex" style="margin-top:8px">
+      <label style="margin:0;font-weight:500"><input type="checkbox" id="nB" checked style="width:auto"> Beranda</label>
+      <label style="margin:0;font-weight:500"><input type="checkbox" id="nUp" checked style="width:auto"> Upload</label>
+      <button class="btn sec" onclick="tambahAkun()">Tambah Akun</button>
+    </div>
+
+    <h2 style="margin-top:22px">Tambah Banyak Guru Sekaligus</h2>
+    <p class="hint">Satu guru per baris: <code>Nama</code> atau <code>Nama, username, password</code>. Dapat ditempel dari Excel. Username dan password otomatis dibuat bila dikosongkan.</p>
+    <textarea id="mTeks" placeholder="Budi Santoso, S.Pd&#10;Siti Aminah, S.Kom, siti, rahasia1"></textarea>
+    <button class="btn sec" style="margin-top:8px" onclick="tambahMassal()">Buat Akun Guru</button>
+    <div id="mHasil"></div>
+  </div>
+
+  <div class="card">
+    <h2>Data Pengumpulan</h2>
+    <input id="aCari" placeholder="Cari guru / mapel / kelas…" oninput="renderAdminTabel()">
+    <div class="scroll" style="margin-top:10px"><table id="aTabel"></table></div>
   </div>
 </section>
 </main>
 
 <script>
 // >>> GANTI dengan URL Web App Apps Script Anda (berakhiran /exec) <<<
-const API_URL = 'https://script.google.com/macros/s/AKfycbxlc1ioYFR4kuHXe_oclPYIogH9PjUGKHULja3q5oHPmS5WObobs1UJkRqg1qMU5I-h/exec';
+const API_URL = 'https://script.google.com/macros/s/ISI_DEPLOYMENT_ID/exec';
 
 async function apiGet(action) {
   const r = await fetch(API_URL + '?action=' + action);
@@ -171,27 +207,72 @@ async function apiPost(action, data) {
   const d = await r.json(); if (d && d.error) throw new Error(d.error); return d;
 }
 
-let M = null, SUBS = [], ADM = [], TOKEN = '';
+let M = null, SUBS = [], ADM = [], AK = [], TOKEN = '', USER = null, TAMU_OK = false;
 try { TOKEN = sessionStorage.getItem('tok') || ''; } catch (e) {}
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const isAdmin = () => !!TOKEN;
+const isAdmin = () => !!USER && USER.role === 'admin';
+const MENU = [['beranda', 'Beranda'], ['upload', 'Upload'], ['admin', 'Admin']];
+
+function simpanToken(t) { TOKEN = t; try { t ? sessionStorage.setItem('tok', t) : sessionStorage.removeItem('tok'); } catch (e) {} }
 
 function tab(t) {
-  ['beranda','upload','admin'].forEach(x => { $(x).classList.toggle('hidden', x !== t); $('t-'+x).classList.toggle('on', x === t); });
+  MENU.forEach(([k]) => { $(k).classList.toggle('hidden', k !== t); const b = $('t-' + k); if (b) b.classList.toggle('on', k === t); });
   if (t === 'beranda') muatRekap();
-  if (t === 'admin') tampilAdmin();
+  if (t === 'admin') loadAdmin();
 }
 
-function muatMaster() {
-  return apiGet('init').then(d => { M = d; initUI(); })
-    .catch(e => { $('detail').textContent = 'Gagal memuat: ' + e.message + '. Periksa API_URL.'; throw e; });
+/* ---------- Login & sesi ---------- */
+function tampilLogin(pesan) {
+  USER = null; M = null;
+  $('login').classList.remove('hidden'); $('nav').classList.add('hidden'); $('mainApp').classList.add('hidden'); $('hUser').classList.add('hidden');
+  $('lMsg').innerHTML = pesan ? `<div class="msg no">${esc(pesan)}</div>` : '';
+  $('btnTamu').classList.toggle('hidden', !TAMU_OK);
 }
-muatMaster().then(muatRekap).catch(() => {});
+
+function mulaiSesi(user) {
+  USER = user;
+  $('login').classList.add('hidden'); $('hUser').classList.remove('hidden');
+  $('hNama').textContent = `${user.nama} (${user.role})`;
+  $('bPw').classList.toggle('hidden', user.username === '__tamu__');
+  const boleh = MENU.filter(([k]) => user.menu[k]);
+  $('nav').innerHTML = boleh.map(([k, n]) => `<button id="t-${k}" onclick="tab('${k}')">${n}</button>`).join('');
+  $('nav').classList.toggle('hidden', !boleh.length);
+  $('mainApp').classList.remove('hidden');
+  MENU.forEach(([k]) => $(k).classList.add('hidden'));
+  if (user.pwDefault) alert('Anda masih memakai password bawaan. Segera ganti lewat tombol "Ganti Password".');
+  if (!boleh.length) { $('beranda').classList.remove('hidden'); $('beranda').innerHTML = '<div class="card">Akun Anda belum diberi akses ke menu apa pun. Hubungi admin.</div>'; return; }
+  apiPost('init').then(d => { M = d; initUI(); tab(boleh[0][0]); })
+    .catch(e => { simpanToken(''); tampilLogin(e.message); });
+}
+
+function login(tamu) {
+  $('btnLogin').disabled = true; $('lMsg').innerHTML = '';
+  apiPost('login', { username: $('lUser').value.trim(), password: $('lPw').value, tamu: !!tamu }).then(r => {
+    simpanToken(r.token); $('lPw').value = ''; $('btnLogin').disabled = false; mulaiSesi(r.user);
+  }).catch(e => { $('btnLogin').disabled = false; $('lMsg').innerHTML = `<div class="msg no">${esc(e.message)}</div>`; });
+}
+function logout() { if (TOKEN) apiPost('logout').catch(() => {}); simpanToken(''); location.reload(); }
+
+function gantiPwSaya() {
+  const lama = prompt('Password lama:'); if (lama === null) return;
+  const baru = prompt('Password baru (minimal 6 karakter):'); if (baru === null) return;
+  apiPost('ganti_password', { lama, baru }).then(() => alert('Password berhasil diganti.')).catch(e => alert(e.message));
+}
+
+// Muat info aplikasi (publik), lalu pulihkan sesi bila ada token
+apiGet('info').then(d => {
+  TAMU_OK = !!d.tamu;
+  $('hJudul').textContent = d.app.nama; document.title = d.app.nama;
+  $('hSub').textContent = [d.app.sekolah, d.app.tahun].filter(Boolean).join(' · ') || 'Silakan masuk';
+  if (!TOKEN) return tampilLogin();
+  apiPost('me').then(r => mulaiSesi(r.user)).catch(() => { simpanToken(''); tampilLogin(); });
+}).catch(e => { $('hSub').textContent = 'Gagal terhubung ke server. Periksa API_URL.'; tampilLogin('Gagal terhubung: ' + e.message); });
 
 function initUI() {
   $('hJudul').textContent = M.app.nama;
   $('hSub').textContent = [M.app.sekolah, M.app.tahun].filter(Boolean).join(' · ') || 'Kirim legger nilai dan pantau rekapitulasi';
+  if (USER && USER.role === 'guru' && !$('nama').value) $('nama').value = USER.nama;
   document.title = M.app.nama;
   const a0 = $('fAng').value;
   $('fAng').innerHTML = M.angkatan.map(a => `<option>${esc(a)}</option>`).join('');
@@ -211,10 +292,8 @@ const jurList = a => { const ks = kelasAng(a), seen = []; ks.forEach(k => { if (
   const urut = M.jurusan.map(j => j.kode).filter(k => seen.includes(k)); return urut.concat(seen.filter(k => !urut.includes(k))); };
 
 function muatRekap() {
-  if (!M) return;
-  const req = isAdmin()
-    ? apiPost('admin_data').then(d => { ADM = d.rows; return d.rows; }).catch(e => { logoutLokal(); return apiGet('rekap'); })
-    : apiGet('rekap');
+  if (!M || !USER || !USER.menu.beranda) return;
+  const req = isAdmin() ? apiPost('admin_data').then(d => d.rows) : apiPost('rekap');
   req.then(r => { SUBS = r; renderAll(); }).catch(e => { $('detail').textContent = 'Gagal memuat rekap: ' + e.message; });
 }
 
@@ -326,29 +405,80 @@ function kirim() {
 }
 
 /* ---------- ADMIN ---------- */
-function logoutLokal() { TOKEN = ''; try { sessionStorage.removeItem('tok'); } catch (e) {} ADM = []; }
-function tampilAdmin() {
-  $('aLogin').classList.toggle('hidden', isAdmin());
-  $('aPanel').classList.toggle('hidden', !isAdmin());
-  if (isAdmin()) loadAdmin();
-}
-function login() {
-  $('btnLogin').disabled = true; $('aMsg').innerHTML = '';
-  apiPost('login', { password: $('aPw').value }).then(r => {
-    TOKEN = r.token; try { sessionStorage.setItem('tok', TOKEN); } catch (e) {}
-    $('aPw').value = ''; $('btnLogin').disabled = false;
-    $('aWarn').innerHTML = r.passwordDefault ? '<div class="msg no">Anda masih memakai password bawaan. Segera ganti di bagian bawah halaman ini.</div>' : '';
-    tampilAdmin();
-  }).catch(e => { $('btnLogin').disabled = false; $('aMsg').innerHTML = `<div class="msg no">${esc(e.message)}</div>`; });
-}
-function logout() { apiPost('logout').catch(() => {}); logoutLokal(); tampilAdmin(); }
 function loadAdmin() {
-  apiPost('admin_data').then(d => {
-    ADM = d.rows; SUBS = d.rows;
+  if (!isAdmin()) return;
+  Promise.all([apiPost('admin_data'), apiPost('akun_list')]).then(([d, k]) => {
+    ADM = d.rows; SUBS = d.rows; AK = k.akun;
     $('lnkSheet').href = d.links.sheet; $('lnkFolder').href = d.links.folder;
-    renderAdminTabel();
-  }).catch(e => { logoutLokal(); tampilAdmin(); $('aMsg').innerHTML = `<div class="msg no">${esc(e.message)}</div>`; });
+    renderAdminTabel(); renderAkun();
+  }).catch(e => alert(e.message));
 }
+function muatUlang() {
+  apiPost('init').then(d => { M = d; initUI(); loadAdmin(); }).catch(e => alert(e.message));
+}
+
+function pesanAk(tipe, teks) { $('akMsg').innerHTML = `<div class="msg ${tipe}">${teks}</div>`; }
+
+function renderAkun() {
+  const q = $('kCari').value.toLowerCase();
+  const rows = AK.map((a, i) => [a, i]).filter(([a]) => !q || (a.username + ' ' + a.nama).toLowerCase().includes(q));
+  $('tAkun').innerHTML = '<tr><th>Username</th><th>Nama</th><th>Hak Akses</th><th>Beranda</th><th>Upload</th><th>Admin</th><th>Aktif</th><th></th></tr>' +
+    (rows.map(([a, i]) => {
+      const adm = a.role === 'admin';
+      return `<tr><td>${esc(a.username)}</td><td>${esc(a.nama)}</td>
+        <td><select id="r${i}" onchange="simpanBaris(${i})">${['admin','guru','pengunjung'].map(r => `<option${r === a.role ? ' selected' : ''}>${r}</option>`).join('')}</select></td>
+        <td><input type="checkbox" id="b${i}" ${a.beranda || adm ? 'checked' : ''} ${adm ? 'disabled' : ''} onchange="simpanBaris(${i})"></td>
+        <td><input type="checkbox" id="u${i}" ${a.upload || adm ? 'checked' : ''} ${adm ? 'disabled' : ''} onchange="simpanBaris(${i})"></td>
+        <td><input type="checkbox" checked disabled style="opacity:${adm ? 1 : 0}"></td>
+        <td><input type="checkbox" id="k${i}" ${a.aktif ? 'checked' : ''} onchange="simpanBaris(${i})"></td>
+        <td style="white-space:nowrap"><button class="btn sec sm" onclick="resetPw(${i})">Reset PW</button>
+        <button class="btn del" onclick="hapusAkun(${i})">Hapus</button></td></tr>`;
+    }).join('') || '<tr><td colspan="8" class="hint">Tidak ada akun.</td></tr>');
+}
+
+function simpanAkun(d, ok) {
+  return apiPost('akun_simpan', d).then(r => { if (ok) pesanAk('ok', ok); return r; })
+    .catch(e => { pesanAk('no', esc(e.message)); }).then(() => apiPost('akun_list')).then(k => { AK = k.akun; renderAkun(); });
+}
+function simpanBaris(i) {
+  const a = AK[i];
+  simpanAkun({ username: a.username, nama: a.nama, role: $('r' + i).value, beranda: $('b' + i).checked,
+    upload: $('u' + i).checked, aktif: $('k' + i).checked }, `Perubahan akun <b>${esc(a.username)}</b> tersimpan.`);
+}
+function resetPw(i) {
+  const a = AK[i], pw = prompt(`Password baru untuk ${a.username} (minimal 6 karakter):`);
+  if (pw === null) return;
+  simpanAkun({ username: a.username, nama: a.nama, role: a.role, beranda: a.beranda, upload: a.upload, aktif: a.aktif, password: pw },
+    `Password <b>${esc(a.username)}</b> diganti.`);
+}
+function hapusAkun(i) {
+  const a = AK[i]; if (!confirm(`Hapus akun ${a.username} (${a.nama})?`)) return;
+  apiPost('akun_hapus', { username: a.username }).then(() => { pesanAk('ok', 'Akun dihapus.'); return apiPost('akun_list'); })
+    .then(k => { AK = k.akun; renderAkun(); }).catch(e => pesanAk('no', esc(e.message)));
+}
+function tambahAkun() {
+  simpanAkun({ username: $('nU').value.trim(), password: $('nP').value, nama: $('nN').value.trim(), role: $('nR').value,
+    beranda: $('nB').checked, upload: $('nUp').checked, aktif: true }, 'Akun berhasil ditambahkan.')
+    .then(() => { ['nU','nP','nN'].forEach(x => $(x).value = ''); });
+}
+function tambahMassal() {
+  const teks = $('mTeks').value.trim(); if (!teks) return;
+  apiPost('akun_massal', { teks, beranda: $('nB').checked, upload: $('nUp').checked }).then(r => {
+    const tsv = r.dibuat.map(x => `${x.nama}\t${x.username}\t${x.password}`).join('\n');
+    $('mHasil').innerHTML = `<div class="msg ok"><b>${r.dibuat.length} akun dibuat.</b> Catat/salin kredensial berikut (password tidak ditampilkan lagi di daftar):
+      <textarea id="mOut" readonly style="margin-top:8px">${esc(tsv)}</textarea>
+      <button class="btn sec sm" onclick="$('mOut').select();document.execCommand('copy')">Salin</button>` +
+      (r.dilewati.length ? `<p class="hint">Dilewati: ${esc(r.dilewati.join('; '))}</p>` : '') + '</div>';
+    $('mTeks').value = ''; return apiPost('akun_list');
+  }).then(k => { AK = k.akun; renderAkun(); }).catch(e => { $('mHasil').innerHTML = `<div class="msg no">${esc(e.message)}</div>`; });
+}
+function menuMassal(role) {
+  if (!confirm(`Terapkan pengaturan menu ini ke SEMUA akun ${role}?`)) return;
+  apiPost('akun_menu_massal', { role, beranda: $('mB').checked, upload: $('mU').checked })
+    .then(r => { pesanAk('ok', `${r.jumlah} akun ${role} diperbarui.`); return apiPost('akun_list'); })
+    .then(k => { AK = k.akun; renderAkun(); }).catch(e => pesanAk('no', esc(e.message)));
+}
+
 function renderAdminTabel() {
   const q = $('aCari').value.toLowerCase();
   const rows = ADM.map((r, i) => [r, i]).filter(([r]) => !q || [r.guru, r.mapel, r.kelas, r.angkatan].join(' ').toLowerCase().includes(q));
@@ -362,14 +492,7 @@ function renderAdminTabel() {
 function hapus(i) {
   const r = ADM[i];
   if (!confirm(`Hapus data ${r.angkatan} ${r.mapel} — ${r.kelas} (${r.guru})?`)) return;
-  apiPost('hapus', { angkatan: r.angkatan, mapel: r.mapel, kelas: r.kelas }).then(loadAdmin)
-    .catch(e => alert(e.message));
-}
-function muatUlang() { muatMaster().then(() => { loadAdmin(); }).catch(e => alert(e.message)); }
-function gantiPw() {
-  apiPost('ganti_password', { password: $('pwBaru').value }).then(() => {
-    $('pwBaru').value = ''; $('pwMsg').innerHTML = '<div class="msg ok">Password berhasil diganti.</div>'; $('aWarn').innerHTML = '';
-  }).catch(e => { $('pwMsg').innerHTML = `<div class="msg no">${esc(e.message)}</div>`; });
+  apiPost('hapus', { angkatan: r.angkatan, mapel: r.mapel, kelas: r.kelas }).then(loadAdmin).catch(e => alert(e.message));
 }
 </script>
 </body>
